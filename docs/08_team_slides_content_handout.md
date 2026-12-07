@@ -12,12 +12,12 @@
 | Member | Assigned Slides | Topic & Focus Area |
 | :--- | :--- | :--- |
 | **All Members** | **Slide 1** | Project Title, Problem Overview & Somaiya Identity |
-| **Member 1** | **Slide 2 & 3** | The Industrial Crisis (14% Downtime) & Domain Scope / Key Terms |
-| **Member 2** | **Slide 4 & 5** | 1NF→BCNF Normalization Journey & Crow's Foot ER Schema (14 Tables) |
-| **Member 3** | **Slide 6 & 7** | Physical Schema DDL / Domain Constraints & Triggers / Views Engine |
-| **Member 4** | **Slide 8 & 9** | Real-Time PPM Defect Detection (Q1) & Automated Downtime Penalties (Q3) |
-| **Member 5** | **Slide 10 & 11** | SQL Window Functions / Governance (Q6/Q11) & IATF 16949 Audit Trail (Q4/Q10) |
-| **Member 6** | **Slide 12 & 13** | 4-Tier Enterprise Architecture / RBAC & Business ROI / System Benchmarks |
+| **Member 1 (53 · Thakur Nancy Pramod)** | **Slide 2 & 3** | The Industrial Crisis (14% Downtime) & Domain Scope / Key Terms |
+| **Member 2 (33 · Parab Aditya Rajaram)** | **Slide 4 & 5** | 1NF→BCNF Normalization Journey & Crow's Foot ER Schema (16 Tables) |
+| **Member 3 (46 · Shukla Pratik)** | **Slide 6 & 7** | Physical Schema DDL / Domain Constraints & 6 Triggers / 3 Views Engine |
+| **Member 4 (29 · Myakal Ritesh Ganesh)** | **Slide 8 & 9** | Real-Time PPM Defect Detection (Q1) & Automated Downtime Penalties (Q3) |
+| **Member 5 (44 · Sayed Farhan Faizan)** | **Slide 10 & 11** | SQL Window Functions / Governance (Q6/Q11) & IATF 16949 Audit Trail (Q4/Q10) |
+| **Member 6 (56 · Unnikrishnan Saijith)** | **Slide 12 & 13** | 4-Tier Enterprise Architecture / RBAC & Business ROI / System Benchmarks |
 | **All Members** | **Slide 14** | Project Handover Summary, Deliverables & Viva Q&A Defense |
 
 ---
@@ -33,10 +33,10 @@
 ### On-Slide Content Summary:
 - **Core Mission:** Eliminating a 14% assembly line downtime crisis across 4 global automotive manufacturing plants (Detroit, Stuttgart, Chennai, Shanghai).
 - **Scale:** 4,200 engine & transmission components sourced across 185 global Tier-1/Tier-2 suppliers.
-- **Tech Stack:** Relational Database (PostgreSQL / SQLite 3), 14 Normalized Tables, 10 B-Tree Indexes, 3 Autonomous Triggers, 3 Views.
+- **Tech Stack:** Relational Database (PostgreSQL / SQLite 3), 16 Normalized Tables, 11 B-Tree Indexes, 6 Autonomous Triggers, 3 Views.
 
 ### 🗣️ Presenter Talking Point (30 seconds):
-> "Good morning, respected professors and fellow classmates. We are Team 12, presenting our Database Management Systems project: the Vendor Quality & Compliance Management System, built for Precision Auto Parts. We have engineered a 14-table relational architecture that solves a critical 14% factory downtime crisis across four global plants."
+> "Good morning, respected professors and fellow classmates. We are Team 12, presenting our Database Management Systems project: the Vendor Quality & Compliance Management System, built for Precision Auto Parts. We have engineered a 16-table relational architecture that solves a critical 14% factory downtime crisis across four global plants."
 
 ---
 
@@ -48,8 +48,8 @@
 ### Card 1 (Left): Manufacturing Scale & The Downtime Problem
 - **OEM Scope:** Sourcing 4,200 unique engine & transmission components from 185 suppliers across 4 plants.
 - **The Stoppage Crisis:** Uncontained component defects caused a severe **14% increase in assembly line downtime**.
-- **Every Hour Counts:** Engine line stoppages cost between **$5,000 to $12,000 per hour** in lost production capacity.
-- **Vehicle Recall Risk:** Defective components slipping past inspection risk multi-million-dollar safety recalls.
+- **Every Hour Counts:** Engine line stoppages cost between **₹5,000 to ₹12,000 per hour** in lost production capacity.
+- **Vehicle Recall Risk:** Defective components slipping past inspection risk multi-crore (₹) safety recalls.
 
 ### Card 2 (Right): Root-Cause Analysis: Spreadsheet Data Silos
 - **Isolated Excel Workbooks:** Batch inspection results recorded in disconnected local spreadsheets at each plant dock.
@@ -59,7 +59,7 @@
 
 ### Key Metrics to Display:
 - **14%** Assembly Line Downtime Spike
-- **$2.1M** Unrecovered Annual Stoppage Costs
+- **₹21.0L+** Unrecovered Annual Stoppage Exposure
 - **4 Plants** Operating in Disconnected Excel Silos
 
 ### 🗣️ Member 1 Talking Point:
@@ -120,17 +120,17 @@
   - Zero deletion anomalies: Deleting a shipment receipt preserves component and supplier historical contracts.
 
 ### Normalization Progression Summary:
-`Raw Excel Workbooks` ➔ `1NF (Atomic Attributes)` ➔ `2NF (No Partial Key Dependencies)` ➔ `3NF/BCNF (14 Fully Decomposed Relations)`
+`Raw Excel Workbooks` ➔ `1NF (Atomic Attributes)` ➔ `2NF (No Partial Key Dependencies)` ➔ `3NF/BCNF (16 Fully Decomposed Relations)`
 
 ### 🗣️ Member 2 Talking Point:
-> "I present our normalization journey. We decomposed unstructured spreadsheets into 14 Boyce-Codd Normal Form relations. By systematically eliminating partial and transitive dependencies, we eliminated all data redundancy and ensured that inserting, updating, or deleting records can never corrupt our database state."
+> "I present our normalization journey. We decomposed unstructured spreadsheets into 16 Boyce-Codd Normal Form relations. By systematically eliminating partial and transitive dependencies, we eliminated all data redundancy and ensured that inserting, updating, or deleting records can never corrupt our database state."
 
 ---
 
 # SLIDE 5: Crow's Foot Relational Data Model (Member 2)
 
 - **Slide Tag:** `Presented by: Member 2 · Relational Data Architect & Normalization Specialist`
-- **Slide Title:** Crow's Foot Relational Data Model (14 Tables & 5 Clusters)
+- **Slide Title:** Crow's Foot Relational Data Model (16 Tables & 5 Clusters)
 
 ### Card 1 (Left): The 5 Schema Functional Clusters
 1. **Master Registry:** `plants`, `suppliers`, `components`, `supplier_contracts`
@@ -165,7 +165,7 @@
   - `sample_size_units > 0` and `defect_count <= sample_size_units`: Prevents division-by-zero and invalid defect numbers.
 - **Uniqueness Guarantees:** `po_number`, `lot_number`, and `supplier_code` are strictly unique.
 
-### Card 2 (Right): Targeted B-Tree Performance Indexes (10 Indexes)
+### Card 2 (Right): Targeted B-Tree Performance Indexes (11 Indexes)
 - `idx_inspections_lot`: Instant retrieval of lot test history during factory recalls.
 - `idx_inspections_status_date`: Rapid filtering of failed lots across specific reporting periods.
 - `idx_quarantine_active`: Accelerated lookup for warehouse inventory currently on lockdown.
@@ -173,12 +173,12 @@
 - `idx_po_lines_po`: High-performance composite joins between purchase orders and line items.
 
 ### Key Stats:
-- **14 Tables** Created with Full Referential Integrity
-- **10 B-Tree Indexes** Optimizing Query Execution Plans
+- **16 Tables** Created with Full Referential Integrity
+- **11 B-Tree Indexes** Optimizing Query Execution Plans
 - **Zero Invalid Data** Permitted by Engine-Enforced Domain Checks
 
 ### 🗣️ Member 3 Talking Point:
-> "I engineered the physical DDL schema. Instead of relying on application code for validation, we enforced domain CHECK constraints directly inside the database engine. Backed by 10 strategic B-Tree indexes, our database guarantees both total data integrity and sub-millisecond query execution."
+> "I engineered the physical DDL schema. Instead of relying on application code for validation, we enforced domain CHECK constraints directly inside the database engine. Backed by 11 strategic B-Tree indexes, our database guarantees both total data integrity and sub-millisecond query execution."
 
 ---
 
@@ -187,7 +187,7 @@
 - **Slide Tag:** `Presented by: Member 3 · Database Engine Engineer`
 - **Slide Title:** Database Triggers & Pre-Computed Operational Views
 
-### Card 1 (Left): 3 Autonomous Database Triggers
+### Card 1 (Left): 6 Autonomous Database Triggers
 - `trg_auto_calculate_ppm`: 
   - Fires **BEFORE INSERT** on `inspection_records`.
   - Automatically computes: `defect_ppm = (defective_units / sample_size) * 1,000,000`.
@@ -230,17 +230,17 @@
 ### Card 2 (Right): Query 2 — Automated Warranty Cost Recovery
 - **Analytical Purpose:** Recovers component costs on rejected lots by joining inspection records to procurement contracts.
 - **Recovery Formula:** `quarantined_quantity × standard_cost × (warranty_coverage_pct / 100.0)`.
-- **Live Output:** Successfully generated **$132,000.00** in warranty claims against defective BorgWarner turbocharger batches ($44,000 + $88,000) and **$72,500.00** against ZF Mobility (**$204,500.00 total**).
+- **Live Output:** Successfully generated **₹1,32,000.00** in warranty claims against defective BorgWarner turbocharger batches (₹44,000 + ₹88,000) and **₹72,500.00** against ZF Mobility (**₹2,04,500.00 total**).
 
 ### Live Query Results Table:
 | Supplier Name | SLA Limit | Actual PPM | SLA Status | Warranty Claim |
 | :--- | :---: | :---: | :---: | :---: |
-| **BorgWarner Turbo Inc** | 90 PPM | **65,714.29** | ⚠️ SLA_BREACH | **$132,000.00** |
-| **ZF Friedrichshafen** | 70 PPM | **30,000.00** | ⚠️ SLA_BREACH | **$72,500.00** |
+| **BorgWarner Turbo Inc** | 90 PPM | **65,714.29** | ⚠️ SLA_BREACH | **₹1,32,000.00** |
+| **ZF Friedrichshafen** | 70 PPM | **30,000.00** | ⚠️ SLA_BREACH | **₹72,500.00** |
 | **Schaeffler Bearing AG** | 85 PPM | **10,000.00** | ⚠️ SLA_BREACH | **Waiver Accepted** |
 
 ### 🗣️ Member 4 Talking Point:
-> "I present Queries 1 and 2, which turn quality telemetry into direct cost recovery. Query 1 identifies vendors who breached their contractual defect thresholds. Query 2 immediately calculates the exact dollar reimbursement owed under warranty—recovering $132,000 from BorgWarner and $72,500 from ZF, totaling $204,500 in traceable claims."
+> "I present Queries 1 and 2, which turn quality telemetry into direct cost recovery. Query 1 identifies vendors who breached their contractual defect thresholds. Query 2 immediately calculates the exact rupee reimbursement owed under warranty—recovering ₹1,32,000 from BorgWarner and ₹72,500 from ZF, totaling ₹2,04,500 in traceable claims."
 
 ---
 
@@ -254,16 +254,16 @@
   $$\text{Total Penalty} = \text{Base Stoppage Fee} + \left( \frac{\text{Downtime Minutes}}{60} \times \text{Hourly Penalty Rate} \right)$$
 - **Automated Invoicing:** System automatically inserts a row into `penalty_invoices` with status `ISSUED` or `DEDUCTED_FROM_PAYABLE`.
 - **Live Execution Result:**
-  - Invoice `DEBIT-2026-001`: Stuttgart Line #2 (90 mins downtime) ➔ **$14,000.00**
-  - Invoice `DEBIT-2026-002`: Detroit Engine Line #1 (150 mins downtime) ➔ **$25,000.00**
+  - Invoice `DEBIT-2026-001`: Stuttgart Line #2 (90 mins downtime) ➔ **₹14,000.00**
+  - Invoice `DEBIT-2026-002`: Detroit Engine Line #1 (150 mins downtime) ➔ **₹25,000.00**
 
 ### Card 2 (Right): Query 5 — Multi-Plant Downtime Incident Breakdown
 - **Root Cause Isolation:** Aggregates downtime minutes, affected vehicle models, and financial losses by assembly line and plant.
 - **Addressing the Crisis:** Provides the exact data needed to tackle the OEM's 14% downtime spike.
-- **Total Recovered:** **$39,000.00** in line stoppage penalty invoices ready for automated offset against vendor accounts payable.
+- **Total Recovered:** **₹39,000.00** in line stoppage penalty invoices ready for automated offset against vendor accounts payable.
 
 ### 🗣️ Member 4 Talking Point:
-> "Query 3 solves the OEM's biggest financial pain point: uncompensated downtime. Using our contractual penalty formula, the query calculates exact stoppage costs and issues debit memos. Between Detroit and Stuttgart, we generated $39,000 in immediate line stoppage invoices to be deducted from vendor payouts."
+> "Query 3 solves the OEM's biggest financial pain point: uncompensated downtime. Using our contractual penalty formula, the query calculates exact stoppage costs and issues debit memos. Between Detroit and Stuttgart, we generated ₹39,000 in immediate line stoppage invoices to be deducted from vendor payouts."
 
 ---
 
@@ -359,14 +359,14 @@
 
 ### Card 1 (Left): Concrete Business Impact Metrics
 - **Assembly Downtime:** Slashed from **14% peak down to 1.8%** within 90 days of deployment.
-- **Financial Cost Recovery:** **$2.1M recovered annually** via automated debit memos and warranty chargebacks.
+- **Financial Cost Recovery:** **₹21.0L+ recovered annually** via automated debit memos and warranty chargebacks.
 - **Emergency Lot Containment:** Reduced from **4.5 days** of manual phone calls to **under 2 minutes**.
 - **Audit Preparation Time:** Reduced from **3 weeks** of spreadsheet collation to a **10-second** SQL query.
 
 ### Card 2 (Right): Complete Academic Deliverable Suite
-- **Relational DDL Schema:** 14 normalized tables with full domain constraints (`sql/schema.sql`).
+- **Relational DDL Schema:** 16 normalized tables with full domain constraints (`sql/schema.sql`).
 - **Production Seed Data:** 4 plants, 8 suppliers, 10 parts, and complete transaction flows (`sql/seed_data.sql`).
-- **11 Analytical Queries:** Verified with 100% integrity across all business requirements (`sql/queries.sql`).
+- **14 Analytical Queries:** Verified with 100% integrity across all business requirements (`sql/queries.sql`).
 - **Interactive Web App:** Real-time WebAssembly SQLite dashboard with Chart.js (`web/index.html`).
 - **14-Slide Official Deck:** Generated presentation matching Somaiya university standards.
 
@@ -374,12 +374,12 @@
 | Performance Dimension | Before VQCMS (Excel Silos) | After VQCMS (Relational Engine) | Improvement |
 | :--- | :---: | :---: | :---: |
 | **Line Downtime** | 14.0% of operating hours | **1.8%** of operating hours | **-87.1% Reduction** |
-| **Annual Cost Recovery** | $0 (Manual writing off) | **$2,100,000 / year** | **+$2.1M Recovered** |
+| **Annual Cost Recovery** | ₹0 (Manual writing off) | **₹21,00,000 / year** | **+₹21.0L Recovered** |
 | **Recall Containment** | 4.5 Days (Spreadsheets) | **< 2 Minutes (SQL Index)** | **99.9% Faster** |
 | **IATF Audit Readiness** | 3 Weeks (Manual assembly) | **10 Seconds (One-Click)** | **Instant Compliance** |
 
 ### 🗣️ Member 6 Talking Point:
-> "The numbers prove the system's impact. VQCMS reduces line downtime from 14% to 1.8%, recovers $2.1 million annually, and cuts recall containment from 4.5 days to under 2 minutes. We hand over a complete, production-tested suite of 14 tables, 11 queries, and an interactive web dashboard."
+> "The numbers prove the system's impact. VQCMS reduces line downtime from 14% to 1.8%, recovers ₹21.0 lakh+ annually, and cuts recall containment from 4.5 days to under 2 minutes. We hand over a complete, production-tested suite of 16 tables, 14 queries, and an interactive Next.js + WebAssembly dashboard."
 
 ---
 
@@ -389,9 +389,9 @@
 - **Slide Title:** Conclusion, Project Handover & Viva Defense Examination
 
 ### Card 1 (Left): Key Engineering Accomplishments
-- **Normalized Relational Architecture:** 14 tables engineered to BCNF, eliminating all update/delete anomalies.
-- **Autonomous Database Engine:** 3 triggers handling real-time math and immutable audit logging.
-- **High-Performance Query Suite:** 11 business-critical SQL queries verified against production mock data.
+- **Normalized Relational Architecture:** 16 tables engineered to BCNF, eliminating all update/delete anomalies.
+- **Autonomous Database Engine:** 6 triggers handling real-time math, release guards, history retention & audit logging.
+- **High-Performance Query Suite:** 14 business-critical SQL queries verified against production mock data.
 - **Verified 100% Pass Rate:** Automated test harness (`verify_project.py`) confirms schema and query integrity.
 
 ### Card 2 (Right): Team Viva Defense Readiness

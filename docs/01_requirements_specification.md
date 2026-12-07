@@ -14,7 +14,7 @@ Precision Auto Parts operates four major manufacturing assembly plants globally,
 
 In the status quo:
 - Incoming parts undergo batch inspections at central and plant receiving docks, but quality data is manually captured in disconnected spreadsheet workbooks across four independent manufacturing plants.
-- Rising defect rates on active assembly lines triggered a **14% spike in factory downtime**, contributing to high scrap rates and multimillion-dollar vehicle recall risks.
+- Rising defect rates on active assembly lines triggered a **14% spike in factory downtime**, contributing to high scrap rates and multi-crore (₹) vehicle recall risks.
 - When defective components halt an assembly line, procurement officers cannot quickly link batch numbers to supplier contracts or quality certificates to execute warranty refund claims.
 - Annual supplier performance reviews and scorecards are subjective because the organization lacks consolidated historical metrics on delivery timelines, defect parts-per-million (PPM), and Return Merchandise Authorization (RMA) turnaround times.
 

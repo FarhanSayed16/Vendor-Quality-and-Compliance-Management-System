@@ -15,7 +15,7 @@
 | Slide # | Slide Title | Key Visuals / Artifacts | Recommended Speaker Time | Key Takeaway |
 | :---: | :--- | :--- | :---: | :--- |
 | **1** | **Title & Executive Summary** | Team members, Project title, Problem statement badge | 1.0 min | Transition from spreadsheet chaos to centralized quality governance. |
-| **2** | **Industry Case & Problem Statement** | 14% downtime stat, 4,200 components, 185 suppliers, 4 plants diagram | 1.5 min | Highlight the $100K+ losses caused by fragmented Excel workbooks. |
+| **2** | **Industry Case & Problem Statement** | 14% downtime stat, 4,200 components, 185 suppliers, 4 plants diagram | 1.5 min | Highlight the ₹1,00,000+ / ₹2.44L losses caused by fragmented Excel workbooks. |
 | **3** | **Terminology & Scope Boundaries** | Definition matrix (PPM, RMA, CoA, Debit Memo), In-Scope vs Out-of-Scope | 1.0 min | Clear boundary demarcation showing academic rigor. |
 | **4** | **Relational Normalization Journey** | 1NF $\to$ 2NF $\to$ 3NF/BCNF transition table | 1.5 min | Demonstrate elimination of insertion, update, and deletion anomalies. |
 | **5** | **ER Diagram & Architecture** | PlantUML / Mermaid ER diagram (Color-coded by functional module) | 2.0 min | Walk through Master $\to$ Procurement $\to$ QC $\to$ Claims flow. |
@@ -41,7 +41,7 @@
 > *"Our ER model connects Master Registries, Procurement, QC Inspections, and Financial Claims. Notice our strict constraint architecture: check constraints ensure defect counts never exceed sample sizes, while database triggers calculate Defect Parts-Per-Million (PPM) automatically upon record insertion. Furthermore, every batch quarantine action is logged into an immutable audit ledger."*
 
 ### Slide 7 & 8: Query Execution & Business Impact
-> *"Here is our query engine in action. Query 1 instantly identifies that BorgWarner and ZF exceeded their contractual PPM thresholds, while Bosch and Denso maintained perfect compliance. Query 3 calculates that 150 minutes of downtime on Detroit Engine Line 1 resulted in an automated $25,000 penalty debit memo against the responsible supplier. What used to take two weeks of spreadsheet reconciliations now executes in 15 milliseconds."*
+> *"Here is our query engine in action. Query 1 instantly identifies that BorgWarner and ZF exceeded their contractual PPM thresholds, while Bosch and Denso maintained perfect compliance. Query 3 calculates that 150 minutes of downtime on Detroit Engine Line 1 resulted in an automated ₹25,000 penalty debit memo against the responsible supplier. What used to take two weeks of spreadsheet reconciliations now executes in 15 milliseconds."*
 
 ### Slide 9 & 10: Thinking Beyond: Enterprise Readiness
 > *"Beyond basic DBMS requirements, we architected this for enterprise scale: Role-Based Access Control isolates QC inspectors from financial debit memos, bi-temporal lot tracking prevents automotive recall liabilities, and range partitioning by inspection quarter guarantees sub-50ms query response times even at 500,000 records annually."*
@@ -52,7 +52,7 @@
 
 ### Q1: Why did you choose 3NF / BCNF instead of keeping a denormalized schema for faster reports?
 **Answer:**  
-In automotive manufacturing, data integrity and legal enforceability override raw read performance. A denormalized table creates update anomalies: if a supplier renegotiates their hourly downtime penalty rate, updating millions of historical rows risks data inconsistency. By enforcing 3NF/BCNF, contracts are updated in exactly one place (`supplier_contracts`), guaranteeing legal integrity during multi-thousand dollar warranty disputes. For reporting speed, we created pre-computed SQL Views (`v_supplier_quality_scorecard`) and strategic B-Tree indexes.
+In automotive manufacturing, data integrity and legal enforceability override raw read performance. A denormalized table creates update anomalies: if a supplier renegotiates their hourly downtime penalty rate, updating millions of historical rows risks data inconsistency. By enforcing 3NF/BCNF, contracts are updated in exactly one place (`supplier_contracts`), guaranteeing legal integrity during high-value (₹) warranty disputes. For reporting speed, we created pre-computed SQL Views (`v_supplier_quality_scorecard`) and strategic B-Tree indexes.
 
 ### Q2: Why use a Database Trigger for PPM calculation instead of calculating it in Python or frontend application code?
 **Answer:**  
@@ -78,8 +78,9 @@ Not all auto parts carry equal risk. Tier A components (crankshafts, steering sh
 
 ## 4. Suggested Team Role Allocation for Group Defense
 
-- **Team Member 1 (Lead Presenter):** Introduction, problem statement, business domain background, executive ROI.
-- **Team Member 2 (Systems Architect):** Key terms, scope boundaries, normalization journey (1NF $\to$ 3NF/BCNF).
-- **Team Member 3 (Data Modeler):** ER diagrams (Mermaid / PlantUML), table schemas, constraints, and relational dependencies.
-- **Team Member 4 (SQL / Query Specialist):** Live query execution (PPM calculation, warranty cross-reference, penalty invoice generation, audit trail).
-- **Team Member 5 (Enterprise Specialist):** "Thinking Beyond" - Enterprise architecture, RBAC, scaling, and viva Q&A defense.
+- **53 · Thakur Nancy Pramod (Member 1):** Introduction, problem statement, business domain background, executive ROI.
+- **33 · Parab Aditya Rajaram (Member 2):** Key terms, scope boundaries, normalization journey (1NF $\to$ 3NF/BCNF), 16-table ER model.
+- **46 · Shukla Pratik (Member 3):** Physical table schemas, constraints, relational dependencies, PPM trigger & validation.
+- **29 · Myakal Ritesh Ganesh (Member 4):** Live query execution (PPM calculation, warranty cross-reference, penalty invoice generation, debit memos).
+- **44 · Sayed Farhan Faizan (Member 5):** Batch quarantine release guard, dispute retention triggers, audit trail, IATF governance.
+- **56 · Unnikrishnan Saijith (Member 6):** "Thinking Beyond" - Enterprise architecture, RBAC, scaling, live SLA rescoring & viva Q&A defense.

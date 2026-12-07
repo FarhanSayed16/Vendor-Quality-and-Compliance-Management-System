@@ -108,15 +108,15 @@ Heading:  Team 12 | Database Management Systems Semester Project
 PROJECT PROFILE:
 • Target Enterprise: Precision Auto Parts (Automotive OEM Engine & Transmission Division)
 • Scale: 4,200 Components | 185 Global Suppliers | 4 Plants (Detroit, Stuttgart, Chennai, Shanghai)
-• Database Architecture: 14 Relational Tables | 3NF / BCNF Normalized | 100% ACID Integrity
+• Database Architecture: 16 Relational Tables | 3NF / BCNF Normalized | 100% ACID Integrity
 
 TEAM MEMBERS (MCA 2026–2028):
-1. Member 1: Business Domain & Requirements Analyst (Slides 2–3)
-2. Member 2: Relational Data Architect & Normalization Lead (Slides 4–5)
-3. Member 3: Physical Schema & Database Engine Engineer (Slides 6–7)
-4. Member 4: SQL Analytical Queries & Financial Recovery Lead (Slides 8–9)
-5. Member 5: Advanced Analytics & Compliance Audit Lead (Slides 10–11)
-6. Member 6: Enterprise Systems Architect & Scalability Lead (Slides 12–13)
+1. Member 1 [Roll 53 — Thakur Nancy Pramod]: Business Domain & Requirements Analyst (Slides 2–3)
+2. Member 2 [Roll 33 — Parab Aditya Rajaram]: Relational Data Architect & Normalization Lead (Slides 4–5)
+3. Member 3 [Roll 46 — Shukla Pratik]: Physical Schema & Database Engine Engineer (Slides 6–7)
+4. Member 4 [Roll 29 — Myakal Ritesh Ganesh]: SQL Analytical Queries & Financial Recovery Lead (Slides 8–9)
+5. Member 5 [Roll 44 — Sayed Farhan Faizan]: Advanced Analytics & Compliance Audit Lead (Slides 10–11)
+6. Member 6 [Roll 56 — Unnikrishnan Saijith]: Enterprise Systems Architect & Scalability Lead (Slides 12–13)
 
 [BOTTOM-RIGHT FOOTER]:
 K J Somaiya Institute of Management, India
@@ -148,8 +148,8 @@ K J Somaiya Institute of Management, India
   - **Left 50% Card (Spreadsheet Chaos):** Crisp white card with light gray border (`#E5E7EB`) and red callout badges depicting 4 disconnected Excel spreadsheets for Detroit, Stuttgart, Chennai, and Shanghai.
   - **Right 50% Card (Financial & Stoppage Loss):** 3 prominent metric boxes with Somaiya Vermillion borders:
     1. **14% Downtime Spike** (Assembly lines frozen).
-    2. **$24,000 Direct Loss** (240 minutes of idle factory labor).
-    3. **$204,500 Claimed / $243,500 Total Exposure** (Unrecovered supplier warranty & penalty liabilities).
+    2. **₹24,000 Direct Loss** (240 minutes of idle factory labor).
+    3. **₹2,04,500 Claimed / ₹2,43,500 Total Exposure** (Unrecovered supplier warranty & penalty liabilities).
 - **Footer:** Bottom vermillion strip with `K J Somaiya Institute of Management, India | Slide 02 | Member 1`.
 
 ### On-Slide Text & Bullet Points
@@ -168,10 +168,10 @@ ROOT-CAUSE ANALYSIS OF THE OPERATIONAL CRISIS:
 2. The 14% Line Downtime Crisis:
    - Defective component batches slipped past dock receiving and reached automated robotic assembly lines.
    - In Detroit and Stuttgart, defective turbo linkages jammed robotic feeders, halting lines for 240 minutes.
-   - Factory idle labor cost accrued at $6,000/hour under plant stoppage agreements.
+   - Factory idle labor cost accrued at ₹6,000/hour under plant stoppage agreements.
 3. Unrecovered Warranty & Stoppage Penalties:
    - Procurement officers could not link defective batch lot numbers with contractual warranty SLAs.
-   - Result: Multimillion-dollar warranty claims were absorbed internally rather than debited to liable vendors.
+   - Result: Multi-crore (₹) warranty claims were absorbed internally rather than debited to liable vendors.
 ```
 
 ### Verbal Presenter Script (Word-for-Word)
@@ -179,7 +179,7 @@ ROOT-CAUSE ANALYSIS OF THE OPERATIONAL CRISIS:
 >
 > *Precision Auto Parts operates 4 high-volume assembly facilities in Detroit, Stuttgart, Chennai, and Shanghai, assembling 4,200 unique engine and transmission parts supplied by 185 external vendors.*
 >
-> *Recently, the company suffered a crippling 14% increase in factory downtime. When an out-of-tolerance turbo wastegate or micro-cracked planetary carrier reached the active assembly lines, robotic feeders jammed. In high-speed automotive assembly, every single hour of line freeze costs up to $6,000 in idle labor and lost output.*
+> *Recently, the company suffered a crippling 14% increase in factory downtime. When an out-of-tolerance turbo wastegate or micro-cracked planetary carrier reached the active assembly lines, robotic feeders jammed. In high-speed automotive assembly, every single hour of line freeze costs up to ₹6,000 in idle labor and lost output.*
 >
 > *Why did this crisis occur? Because receiving inspection records were trapped in offline Excel spreadsheets. Stuttgart had no idea that Detroit was rejecting batches from the exact same vendor lot. When lines halted, procurement officers spent weeks manually sifting through paper binders to locate contract warranty clauses. We engineered VQCMS to replace spreadsheet chaos with unified, enforceable relational governance."*
 
@@ -319,7 +319,7 @@ THE RELATIONAL NORMALIZATION JOURNEY: 1NF → 2NF → 3NF / BCNF
 
 ### On-Slide Text & Bullet Points
 ```
-CROW'S FOOT ENTITY-RELATIONSHIP ARCHITECTURE (14 TABLES)
+CROW'S FOOT ENTITY-RELATIONSHIP ARCHITECTURE (16 TABLES)
 
 ENTITY CLUSTERS & FUNCTIONAL PACKAGES:
 1. Master Registries: Plants (4), Suppliers (185), Components (4,200), Supplier Contracts (SLAs).
@@ -342,7 +342,7 @@ KEY CARDINALITY RELATIONSHIPS:
 ### Verbal Presenter Script (Word-for-Word)
 > *"On Slide 5, we present the structural crown jewel of our database: the Crow's Foot Entity-Relationship Model.*
 >
-> *Our architecture comprises 14 normalized entities organized into 5 logical functional domains: Master Registries, Procurement, Quality Assurance, Financial Recovery, and Compliance Logging.*
+> *Our architecture comprises 16 normalized entities organized into 5 logical functional domains: Master Registries, Procurement, Quality Assurance, Financial Recovery, and Compliance Logging.*
 >
 > *Notice our cardinalities: A Supplier can sign multiple versioned contracts over time, establishing a 1-to-many relationship. A Purchase Order contains one or more Line Items. Crucially, a Purchase Order Line can yield multiple Shipment Receipts, supporting split and staggered freight deliveries across multiple dock bays.*
 >
@@ -392,7 +392,7 @@ ENGINE INTEGRITY ENFORCEMENT (PRAGMA foreign_keys = ON):
    • ON DELETE CASCADE (Child Cleanup):
      -> Applied to `po_line_items` when a draft parent `purchase_orders` is canceled.
 
-3. Performance B-Tree Indexes (10 Dedicated Indexes):
+3. Performance B-Tree Indexes (11 Dedicated Indexes):
    • `idx_receipts_lot` ON shipment_receipts(batch_lot_number) -> Sub-millisecond lot recall isolation.
    • `idx_inspections_status` ON inspection_records(inspection_status) -> Instant filtering of failed batches.
 ```
@@ -404,7 +404,7 @@ ENGINE INTEGRITY ENFORCEMENT (PRAGMA foreign_keys = ON):
 >
 > *Look at our `CHECK` constraints: `defect_count <= sample_size` makes it mathematically impossible for an inspector to enter 250 defects on a sample of 200 units. `compliance_rating BETWEEN 0 AND 5` enforces vendor rating bounds. And `end_date > start_date` prevents negative contract timelines.*
 >
-> *Furthermore, examine our foreign key policies. We deliberately configured `ON DELETE RESTRICT` on master tables. If a rogue user attempts to delete a supplier whose parts halted an assembly line, the engine immediately rejects the query with an integrity error. To keep lookups fast across millions of deliveries, we deployed 10 B-Tree indexes, enabling sub-millisecond retrieval of suspect lots during recall emergencies."*
+> *Furthermore, examine our foreign key policies. We deliberately configured `ON DELETE RESTRICT` on master tables. If a rogue user attempts to delete a supplier whose parts halted an assembly line, the engine immediately rejects the query with an integrity error. To keep lookups fast across millions of deliveries, we deployed 11 B-Tree indexes, enabling sub-millisecond retrieval of suspect lots during recall emergencies."*
 
 ### Anticipated Professor / Viva Questions & Model Answers
 - **Q:** *Why did you choose `ON DELETE RESTRICT` instead of `ON DELETE SET NULL` for `supplier_id` in `inspection_records`?*
@@ -504,8 +504,8 @@ ACTUAL EXECUTION BENCHMARK RESULTS (Live Database Output):
 
 QUERY 2: WARRANTY REFUND CALCULATION CROSS-REFERENCE (sql/queries.sql L40-L64)
 • Solves the procurement bottleneck by joining failed inspection certs with `supplier_contracts`.
-• Batch LOT-2026-BORG-7890: 1,000 turbo actuators @ $88.00 unit cost × 100% warranty coverage.
-• Enforceable Warranty Recovery Claim Generated: $88,000.00 (Immediate supplier liability).
+• Batch LOT-2026-BORG-7890: 1,000 turbo actuators @ ₹88.00 unit cost × 100% warranty coverage.
+• Enforceable Warranty Recovery Claim Generated: ₹88,000.00 (Immediate supplier liability).
 ```
 
 ### Verbal Presenter Script (Word-for-Word)
@@ -513,7 +513,7 @@ QUERY 2: WARRANTY REFUND CALCULATION CROSS-REFERENCE (sql/queries.sql L40-L64)
 >
 > *Query 1 fulfills a primary assignment requirement: calculating actual defect PPM across all plants and ranking suppliers against their contractual thresholds. As you can see from our verified execution output, BorgWarner recorded an alarming 65,714 PPM against an allowable limit of 90 PPM, and ZF recorded 30,000 PPM against a 70 PPM limit. The engine automatically flags them as `SLA_BREACH_PENALTY`, while world-class suppliers like Bosch and Denso remain 100% `COMPLIANT`.*
 >
-> *Query 2 solves the core problem procurement officers faced: linking failed inspection certificates with contract warranty clauses. When batch `LOT-2026-BORG-7890` failed dimensional checks, Query 2 joined the inspection record with contract `CTR-2025-BORG-01`, verified 100% warranty coverage, and calculated an exact enforceable refund claim of $88,000. What used to take two weeks of paper digging now executes in 12 milliseconds."*
+> *Query 2 solves the core problem procurement officers faced: linking failed inspection certificates with contract warranty clauses. When batch `LOT-2026-BORG-7890` failed dimensional checks, Query 2 joined the inspection record with contract `CTR-2025-BORG-01`, verified 100% warranty coverage, and calculated an exact enforceable refund claim of ₹88,000. What used to take two weeks of paper digging now executes in 12 milliseconds."*
 
 ### Anticipated Professor / Viva Questions & Model Answers
 - **Q:** *Why is `CAST(SUM(ir.defect_count) AS REAL)` necessary in the PPM calculation formula?*
@@ -533,7 +533,7 @@ QUERY 2: WARRANTY REFUND CALCULATION CROSS-REFERENCE (sql/queries.sql L40-L64)
 - **Layout (Financial Recovery Grid):**
   - **Left 50% Card:** Mathematical formula box + Query 3 output table showing generated debit memo numbers (`DEBIT-2026-001`, `DEBIT-2026-002`).
   - **Right 50% Card:** Downtime breakdown table by plant and component subsystem.
-- **Total Recovery Callout:** Somaiya Vermillion highlight box: **$83,000.00 Settled & Debited ($171,000.00 Approved + Enforced Total)**.
+- **Total Recovery Callout:** Somaiya Vermillion highlight box: **₹83,000.00 Settled & Debited (₹1,71,000.00 Approved + Enforced Total)**.
 - **Footer:** Bottom vermillion strip with `K J Somaiya Institute of Management, India | Slide 09 | Member 4`.
 
 ### On-Slide Text & Bullet Points
@@ -546,18 +546,18 @@ Total Penalty = Base Penalty + ((Downtime Minutes / 60.0) × Hourly Stoppage Pen
 QUERY 3 LIVE EXECUTION: AUTOMATED DEBIT MEMO GENERATION (sql/queries.sql L71-L94)
 1. Incident #1 (Stuttgart Powertrain Works | Line #2):
    • Defective component: BorgWarner Wastegate Linkage (LOT-2026-BORG-7714).
-   • 90 Minutes Stoppage × $6,000/hr contract rate = $9,000 stoppage fee + $5,000 base fee.
-   • Output Debit Memo: `DEBIT-2026-001` -> $14,000.00 (Status: DEDUCTED_FROM_PAYABLE).
+   • 90 Minutes Stoppage × ₹6,000/hr contract rate = ₹9,000 stoppage fee + ₹5,000 base fee.
+   • Output Debit Memo: `DEBIT-2026-001` -> ₹14,000.00 (Status: DEDUCTED_FROM_PAYABLE).
 2. Incident #2 (Detroit Assembly Plant #1 | Line #1):
    • Defective component: BorgWarner Turbo Actuator (LOT-2026-BORG-7890).
-   • 150 Minutes Stoppage × $6,000/hr contract rate = $15,000 stoppage fee + $10,000 base fee.
-   • Output Debit Memo: `DEBIT-2026-002` -> $25,000.00 (Status: ISSUED).
+   • 150 Minutes Stoppage × ₹6,000/hr contract rate = ₹15,000 stoppage fee + ₹10,000 base fee.
+   • Output Debit Memo: `DEBIT-2026-002` -> ₹25,000.00 (Status: ISSUED).
 
 QUERY 5 LIVE EXECUTION: DOWNTIME LOSSES BY PLANT & SUBSYSTEM (sql/queries.sql L130-L144)
-• Detroit Assembly #1: 150 minutes downtime | $15,000 stoppage cost | Engine Forced Induction
-• Stuttgart Powertrain:  90 minutes downtime |  $9,000 stoppage cost | Engine Forced Induction
-• Chennai Engine Center:  0 minutes downtime |      $0 stoppage cost | 100% Clean Operations
-• Shanghai Assembly:      0 minutes downtime |      $0 stoppage cost | 100% Clean Operations
+• Detroit Assembly #1: 150 minutes downtime | ₹15,000 stoppage cost | Engine Forced Induction
+• Stuttgart Powertrain:  90 minutes downtime |  ₹9,000 stoppage cost | Engine Forced Induction
+• Chennai Engine Center:  0 minutes downtime |      ₹0 stoppage cost | 100% Clean Operations
+• Shanghai Assembly:      0 minutes downtime |      ₹0 stoppage cost | 100% Clean Operations
 ```
 
 ### Verbal Presenter Script (Word-for-Word)
@@ -565,9 +565,9 @@ QUERY 5 LIVE EXECUTION: DOWNTIME LOSSES BY PLANT & SUBSYSTEM (sql/queries.sql L1
 >
 > *Prior to VQCMS, when an assembly line stopped, the factory absorbed the financial loss. Our Query 3 automates penalty invoicing. Look at the mathematical formula: the engine takes actual downtime minutes, divides by 60, multiplies by the supplier's contracted hourly downtime penalty, and adds the base contract violation fee.*
 >
-> *In Incident 1 at our Stuttgart plant, 90 minutes of line stoppage caused by a defective BorgWarner linkage generated Debit Memo `DEBIT-2026-001` for $14,000, which our accounting department deducted directly from pending vendor payables.*
+> *In Incident 1 at our Stuttgart plant, 90 minutes of line stoppage caused by a defective BorgWarner linkage generated Debit Memo `DEBIT-2026-001` for ₹14,000, which our accounting department deducted directly from pending vendor payables.*
 >
-> *In Incident 2 at Detroit, 150 minutes of line freeze generated Debit Memo `DEBIT-2026-002` for $25,000. Query 5 clearly reveals that 100% of the company's downtime financial losses were concentrated in the Engine Forced Induction subsystem. In total, the system generated $39,000 in direct penalties and tracked $204,500 in warranty claims ($44,000 already settled plus $88,000 approved for payout).*
+> *In Incident 2 at Detroit, 150 minutes of line freeze generated Debit Memo `DEBIT-2026-002` for ₹25,000. Query 5 clearly reveals that 100% of the company's downtime financial losses were concentrated in the Engine Forced Induction subsystem. In total, the system generated ₹39,000 in direct penalties and tracked ₹2,04,500 in warranty claims (₹44,000 already settled plus ₹88,000 approved for payout).*
 >
 > *Member 5 will now present our advanced window functions and governance analytics."*
 
@@ -663,9 +663,9 @@ END-TO-END CONTAINMENT STEPPER (Suspect Batch LOT-2026-BORG-7890):
 [Line Stoppage & Root Cause Analysis] 
        ↓ (Detroit Line 1 halted 150 min; defective linkage verified as root cause)
 [Commercial Claim: RMA-2026-BORG-002] 
-       ↓ (100% full refund claim of $88,000 filed with BorgWarner)
+       ↓ (100% full refund claim of ₹88,000 filed with BorgWarner)
 [Debit Memo: DEBIT-2026-002 Issued] 
-         ($25,000 line stoppage penalty debited against supplier payables)
+         (₹25,000 line stoppage penalty debited against supplier payables)
 
 QUERY 4 & COMPLIANCE AUDIT LEDGER (sql/queries.sql L101-L125):
 +----------+--------------------+-----------+------------------+----------------+---------------+--------------------+
@@ -685,7 +685,7 @@ QUERY 4 & COMPLIANCE AUDIT LEDGER (sql/queries.sql L101-L125):
 >
 > *Follow our interactive containment stepper on top: when batch `LOT-2026-BORG-7890` docked at Detroit, Lead Auditor Robert Miller sampled 200 units and detected 14 dimensional defects. The moment the inspection record was marked `FAILED`, our database trigger immediately isolated the batch into quarantine bay `BAY-Q-DET-04`, automatically locking ERP inventory to prevent workers from pulling suspect parts.*
 >
-> *When Line 1 experienced stoppage, the system cross-referenced the lot, initiated RMA claim `RMA-2026-BORG-002` for $88,000, and issued Debit Memo `DEBIT-2026-002` for $25,000.*
+> *When Line 1 experienced stoppage, the system cross-referenced the lot, initiated RMA claim `RMA-2026-BORG-002` for ₹88,000, and issued Debit Memo `DEBIT-2026-002` for ₹25,000.*
 >
 > *Notice our bottom ledger: every state transition is logged into `compliance_audit_log` by `SYSTEM_TRIGGER` with microsecond timestamps. Even database administrators cannot delete these audit logs. During federal audits, we can trace any suspect component from the vehicle VIN back to the exact receiving dock bay in under 2 seconds.*
 >
@@ -776,7 +776,7 @@ BEFORE VS. AFTER ENTERPRISE IMPACT SCORECARD:
 | Operational Dimension            | Legacy Spreadsheet Silos (Before)  | VQCMS Relational Engine (After)    |
 +-----------------------------------+------------------------------------+------------------------------------+
 | Defect PPM Calculation Latency    | 2 to 3 Weeks (Manual Compilation)  | Instantaneous (Engine Trigger math)|
-| Warranty Claim Reconciliation     | >$100K lost unrecovered claims     | $204.5K claims + $39K automated penalties|
+| Warranty Claim Reconciliation     | >₹1,00,000 lost unrecovered claims | ₹2.04L claims + ₹39K automated penalties |
 | Factory Downtime Visibility       | Zero plant-to-plant cross-talk     | Unified 4-plant live telemetry     |
 | Recall Traceability Speed         | 4 to 8 Business Days               | < 15 Milliseconds (Indexed B-Tree) |
 | Regulatory Audit Compliance       | High Risk of Audit Failure / Fines | 100% IATF 16949 / ISO 9001 Compliant|
@@ -784,7 +784,7 @@ BEFORE VS. AFTER ENTERPRISE IMPACT SCORECARD:
 
 COMPREHENSIVE PROJECT DELIVERABLES RECAP:
 1. Documentation Suite (6 Docs): Requirements specs, 3NF/BCNF data dictionary, deployment guide, master execution plan.
-2. Verified Database Suite (sql/): 14 DDL tables, 10 B-Tree indexes, 3 triggers, 3 views, 11 analytical queries.
+2. Verified Database Suite (sql/): 16 DDL tables, 11 B-Tree indexes, 6 triggers, 3 views, 14 analytical queries.
 3. Standalone PlantUML Suite (diagrams/): Relational ERD, 4-tier architecture, state machine, penalty sequence diagram.
 4. Interactive Presentation Suite (web/): 6-tab dashboard with live WebAssembly SQLite (sql.js) & Chart.js telemetry.
 5. Automated Test Harness: `verify_project.py` executed with 100% integrity pass across all tables and queries.
@@ -793,17 +793,17 @@ COMPREHENSIVE PROJECT DELIVERABLES RECAP:
 ### Verbal Presenter Script (Word-for-Word)
 > *"On Slide 13, we quantify the operational impact and summarize our complete project deliverables.*
 >
-> *Examine our Before vs. After scorecard: calculating supplier defect PPM used to take up to 3 weeks of manual spreadsheet consolidation across 4 plants. Today, it executes instantaneously upon batch receipt via our engine trigger. Unrecovered warranty claims that previously cost the company hundreds of thousands of dollars are now automatically tracked and converted into $204,500 in enforceable RMA claims plus $39,000 in line stoppage debit memos.*
+> *Examine our Before vs. After scorecard: calculating supplier defect PPM used to take up to 3 weeks of manual spreadsheet consolidation across 4 plants. Today, it executes instantaneously upon batch receipt via our engine trigger. Unrecovered warranty claims that previously cost the company crores are now automatically tracked and converted into ₹2,04,500 in enforceable RMA claims plus ₹39,000 in line stoppage debit memos.*
 >
 > *Most critically, our recall containment response time dropped from 8 business days to under 15 milliseconds.*
 >
-> *As summarized on the right, Team 12 has delivered a complete engineering package: 6 technical specification documents, 14 verified relational tables, 10 performance indexes, 3 automated business triggers, 3 pre-computed views, 11 business queries, 4 standalone PlantUML architectural models, an interactive WebAssembly dashboard, and a zero-failure Python verification script.*
+> *As summarized on the right, Team 12 has delivered a complete engineering package: core technical specifications, 16 verified relational tables, 11 performance indexes, 6 automated business triggers, 3 pre-computed views, 14 business queries, 4 standalone PlantUML architectural models, an interactive Next.js + WebAssembly dashboard, and a zero-failure Python verification script.*
 >
 > *I now invite the entire team forward for our final slide and Q&A defense."*
 
 ### Anticipated Professor / Viva Questions & Model Answers
 - **Q:** *How do you prove that your database has zero data redundancy?*
-- **A:** *By demonstrating that every non-key attribute in our 14 tables depends on the primary key, the whole primary key, and nothing but the primary key. If a supplier changes their company address or contract terms, exactly one row is updated in `suppliers` or `supplier_contracts`, with zero cascading data duplication across our inspection or shipment tables.*
+- **A:** *By demonstrating that every non-key attribute in our 16 tables depends on the primary key, the whole primary key, and nothing but the primary key. If a supplier changes their company address or contract terms, exactly one row is updated in `suppliers` or `supplier_contracts`, with zero cascading data duplication across our inspection or shipment tables.*
 
 ---
 
@@ -840,7 +840,7 @@ Vendor Quality & Compliance Management System (VQCMS - XII)
 
 PROJECT HANDOVER & VERIFICATION CHECKPOINTS:
 • Master Execution Plan: 12 Phases | 80 Sub-Tasks | 100% Complete & Verified (`docs/06_master_execution_plan.md`)
-• Database Test Verification: `python verify_project.py` -> 100% Integrity Pass across all 14 tables
+• Database Test Verification: `python verify_project.py` -> 100% Integrity Pass across all 16 tables, 6 triggers, 3 views & 14 queries
 • Interactive Presentation App: Run `python server.py` -> Open http://localhost:8000/
 
 EXAMINATION DEFENSE DOMAINS READY FOR INQUIRY:
