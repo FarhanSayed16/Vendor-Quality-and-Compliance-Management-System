@@ -45,19 +45,26 @@ DBMS_Team_12/
 │   ├── 06_master_execution_plan.md        <-- 12-Phase master checklist with 80 sub-tasks
 │   ├── 07_presentation_slides_master.md   <-- 14-Slide complete PPT master blueprint (2 slides per member)
 │   ├── 08_team_slides_content_handout.md   <-- Clean slide-by-slide copy-paste content & talking points for teammates
+│   ├── 09_web_audit_and_enhancement_plan.md <-- Technical audit & UI/UX enhancement specification
+│   ├── 10_da_lab_oracle_plsql_master_plan.md <-- DA Lab rubric alignment & interactive live web implementation plan
+│   ├── 11_nextjs_react_architecture_plan.md <-- Next.js App Router + WASM + Jet Black/Smoke Grey/Cherry Red glass architecture
 │   └── Problem statement .jpeg            <-- Original assignment problem statement sheet
-├── web/                                   <-- Interactive Web Presentation Dashboard
-│   ├── index.html                         <-- Single-Page App (Tailwind + Chart.js + sql.js WASM)
-│   ├── css/custom.css                     <-- Corporate automotive styling
-│   ├── js/app.js                          <-- Tab navigation, charts, audit timeline, viva panel
-│   ├── js/database.js                     <-- WebAssembly SQLite engine (sql.js)
-│   ├── js/queries_data.js                 <-- All 11 queries as JS objects with metadata
+├── frontend/                              <-- Primary Next.js 16 + React 19 + Tailwind v4 Operations App (Vercel Root)
+│   ├── public/{data/vqcms.db,wasm/}       <-- Self-hosted SQLite 3 WASM & verified seed database
+│   └── src/app/                           <-- 6 App Router routes (Overview, Explore DB, SQL Lab, Viva Lab, Analytics, Proof)
+├── web/                                   <-- Standalone Static HTML Operations Portal (offline/Python server fallback)
+│   ├── index.html                         <-- 6-Tab Operations Portal (Traceability, 16-Table ERD, Viva Lab, Trends)
+│   ├── css/custom.css                     <-- Jet Black / Smoke Grey / Cherry Red frosted-glass design system
+│   ├── js/app.js                          <-- Controller: Traceability Chain, Viva Challenge Lab, Auto-Charts, Cursor Streamer
+│   ├── js/database.js                     <-- 3-Tier Engine + Live SQL Activity Stream + /api/reset support
+│   ├── js/queries_data.js                 <-- All 14 rubric analytical queries (PPM, Delays, Defect Trends, Open RMAs)
+│   ├── js/snapshot_data.js                <-- Auto-generated offline ground-truth database snapshot (16 tables, 6 triggers)
 │   ├── data/vqcms.db                      <-- Binary SQLite database for in-browser execution
-│   └── vercel.json                        <-- Vercel deployment configuration
+│   └── vercel.json                        <-- Legacy static Vercel configuration
 ├── sql/
-│   ├── schema.sql                         <-- DDL: 14 Tables, Constraints, Indexes, Triggers & Views
+│   ├── schema.sql                         <-- DDL: 16 Tables, CHECK rules, 11 Indexes, 6 Triggers & 3 Views
 │   ├── seed_data.sql                      <-- DML: Multi-plant automotive supply chain mock dataset
-│   └── queries.sql                        <-- 11 Business-critical analytical & transactional queries
+│   └── queries.sql                        <-- 14 Business-critical analytical & transactional queries
 ├── server.py                              <-- Local Python server for offline presentation
 ├── verify_project.py                      <-- Automated end-to-end Python test harness
 └── README.md                              <-- Master project documentation and execution guide
@@ -78,7 +85,9 @@ DBMS_Team_12/
 - [**Teammate Slide Content & Presenter Handout**](file:///d:/DBMS_Team_12/docs/08_team_slides_content_handout.md)
 - [**Complete Generated Presentation Deck (.pptx)**](file:///d:/DBMS_Team_12/DBMS%20Group%2012%20-%201st%20PPT.pptx)
 - [Presentation Generator Script](file:///d:/DBMS_Team_12/build_pptx.py)
-- [**Interactive Web Dashboard**](file:///d:/DBMS_Team_12/web/index.html)
+- [Next.js Production Architecture & Butter/Roast/Morello Design Plan](file:///d:/DBMS_Team_12/docs/11_nextjs_react_architecture_plan.md)
+- [**Primary Next.js Frontend (`frontend/`)**](file:///d:/DBMS_Team_12/frontend/src/app/page.tsx)
+- [**Fallback Static Dashboard (`web/`)**](file:///d:/DBMS_Team_12/web/index.html)
 - [Database DDL Schema](file:///d:/DBMS_Team_12/sql/schema.sql)
 - [Database Seed Data](file:///d:/DBMS_Team_12/sql/seed_data.sql)
 - [SQL Analytical Query Suite](file:///d:/DBMS_Team_12/sql/queries.sql)
@@ -147,12 +156,17 @@ graph LR
 
 ## 5. Quick Start: Execution & Verification
 
-### Option A: Automated One-Click Verification (Python)
-Run the bundled verification script to build the database, insert seed data, and execute test queries:
+### Option A: Automated One-Click Verification & Next.js Web App
+Run the Python DB suite (builds `vqcms.db` with 16 tables, 6 triggers, 3 views, and runs all 14 queries), then start the Next.js frontend:
 
 ```powershell
 python verify_project.py
+cd frontend
+npm install
+npm run dev
 ```
+
+For Vercel deployment, import this repository with **Root Directory** set to `frontend` (`prebuild` automatically bundles `sql-wasm.wasm` and `vqcms.db`).
 
 ### Option B: Direct SQLite CLI Execution
 ```powershell

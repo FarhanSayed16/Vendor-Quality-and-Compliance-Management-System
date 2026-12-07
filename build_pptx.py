@@ -345,7 +345,7 @@ def build_presentation(source_path, target_path):
     create_stat_card(s2, Emu(9400000), Emu(4150000), Emu(8300000), Emu(2300000),
         "240 Minutes Frozen", "Active Assembly Stoppage Duration", "150 min downtime in Detroit + 90 min in Stuttgart caused by defective turbo actuators.", COLOR_CRIMSON)
     create_stat_card(s2, Emu(9400000), Emu(6650000), Emu(8300000), Emu(2800000),
-        "$264,000 Trapped Claims", "Unrecovered Supplier Warranty Balance", "Procurement could not link batch inspection sheets to contract terms to debit liable vendors.", COLOR_CHARCOAL)
+        "$204,500 RMA Claims", "Unrecovered Supplier Warranty Balance", "Procurement could not link batch inspection sheets to contract terms to debit liable vendors.", COLOR_CHARCOAL)
 
     # =========================================================================
     # SLIDE 3: Domain Terminology & Operational Scope Boundaries (Member 1)
@@ -600,7 +600,7 @@ def build_presentation(source_path, target_path):
             ("DENSE_RANK() OVER (...) Syntax", "DENSE_RANK() OVER (PARTITION BY criticality_tier ORDER BY component_ppm DESC) AS defect_rank_within_tier."),
             ("Safety Tier Partitioning", "Partitions 4,200 components into Tier A (Safety Critical), Tier B (Functional), and Tier C (Standard Hardware)."),
             ("Contiguous Ranking", "Assigns seamless ranks (1, 2, 3...) within each tier without collapsing rows or skipping ranks on ties."),
-            ("Critical Finding", "Isolates BorgWarner Turbo Wastegate Actuator as Rank #1 in Tier-A Safety Critical defects (70,000 PPM), triggering emergency containment.")
+            ("Tier B Containment Finding", "Proves Tier A safety parts held 0.00 PPM while isolating BorgWarner Turbo Actuator (ENG-TUR-4005) as Rank #1 in Tier B (65,714 PPM aggregate).")
         ]
     )
 
@@ -691,7 +691,7 @@ def build_presentation(source_path, target_path):
         ["Operational Dimension", "Legacy Spreadsheet Silos", "VQCMS Relational Engine"],
         [
             ["PPM Calculation Speed", "2 to 3 Weeks (Manual Compilation)", "Instantaneous (Engine Trigger Math)"],
-            ["Warranty Claim Recovery", ">$100K lost unrecovered claims", "$127,000 100% Automated Recovery"],
+            ["Warranty Claim Recovery", ">$100K lost unrecovered claims", "$204.5K Claims + $39K Debit Memos"],
             ["Cross-Plant Telemetry", "Zero plant-to-plant visibility", "Unified 4-Plant Live Telemetry"],
             ["Recall Containment Speed", "4 to 8 Business Days", "< 15 Milliseconds (Indexed B-Tree)"],
             ["Audit Compliance Risk", "High Risk of Fines / Failure", "100% IATF 16949 / ISO 9001 Certified"]

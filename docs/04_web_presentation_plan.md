@@ -101,7 +101,7 @@ Instead, build a **Single-Page Executive Quality Dashboard**:
 - **UI Elements:**
   - **Bar Chart:** Calculated Defect PPM vs. Contractual SLA Limit per Supplier (Shows BorgWarner at 65,714 PPM and ZF at 30,000 PPM exceeding red threshold lines, while Bosch and Denso sit at 0 PPM).
   - **Doughnut Chart:** Assembly Line Downtime Financial Losses by Plant (Detroit: \$15,000, Stuttgart: \$9,000).
-  - **Financial Summary Cards:** Total RMA Claimed (\$264,000), Settled (\$88,000), Penalties Debited (\$78,000).
+  - **Financial Summary Cards:** Total RMA Claimed (\$204,500), Settled Refunds (\$44,000 + \$88,000 Approved), Penalties Debited (\$39,000).
 
 ### Screen 5: Traceability, Containment & Audit Ledger
 - **Purpose:** Demonstrate regulatory compliance (IATF 16949 / ISO 9001).

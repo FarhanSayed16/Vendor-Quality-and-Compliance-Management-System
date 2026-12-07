@@ -102,7 +102,7 @@ DBMS_Team_12/
   3. **Doughnut Chart: Line Downtime Financial Losses:**
      - Visualizes plant stoppage financial losses ($15,000 Detroit vs. $9,000 Stuttgart).
   4. **Financial Recovery Counter Cards:**
-     - Live KPI metric cards for Total Claimed ($264,000), Total Settled ($88,000), and Total Penalties Debited ($78,000).
+     - Live KPI metric cards for Total Claimed ($204,500), Total Settled ($44,000 + $88,000 Approved), and Total Penalties Debited ($39,000).
 
 ### Phase 5: Quarantine & Audit Trail Interactive Timeline
 - **Objective:** Demonstrate end-to-end traceability for ISO 9001 / IATF 16949 audit compliance.
