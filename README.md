@@ -194,7 +194,7 @@ psql -U postgres -d vqcms -f sql/queries.sql
 
 1. **Query 1: Real-Time Supplier Defect PPM:** Computes aggregate PPM across all received lots and marks suppliers exceeding SLA as `SLA_BREACH_PENALTY`.
 2. **Query 2: Warranty Cross-Referencing:** Directly links failed inspection certificates with contractual warranty terms to calculate enforceable refund claim values.
-3. **Query 3: Line Downtime Penalty Invoicing:** Calculates assembly line stoppage fees ($/minute) and associates debit memos with responsible vendors.
+3. **Query 3: Line Downtime Penalty Invoicing:** Calculates assembly line stoppage fees (₹/minute) and associates debit memos with responsible vendors.
 4. **Query 4: Complete Quarantine Audit Trail:** Traces suspect parts from receiving bay to quarantine hold and RMA settlement.
 5. **Query 5: Downtime Analysis by Plant:** Quantifies the 14% factory downtime increase across engine and transmission subsystems.
 6. **Query 6: Criticality Tier Ranking:** Uses SQL window functions (`DENSE_RANK() OVER (...)`) to isolate high-risk Tier A safety components.
