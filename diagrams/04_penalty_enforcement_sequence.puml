@@ -80,7 +80,7 @@ deactivate DB
 WORKER -[#DC2626]> WORKER : Defective actuator jams\nDetroit Engine Line #1
 WORKER -[#3B82F6]> DB : Log line stoppage\n(10:15 AM → 12:45 PM = **150 minutes**)
 activate DB #D1FAE5
-    DB -[#D97706]> DB : Insert **downtime_incidents**\nStoppage cost = (150/60) × \$6,000\n= **\$15,000.00**
+    DB -[#D97706]> DB : Insert **downtime_incidents**\nStoppage cost = (150/60) × ₹6,000\nTotal: **₹15,000.00**
 deactivate DB
 
 ' ==============================================================================
@@ -90,10 +90,10 @@ deactivate DB
 
 PROC -[#D97706]> DB : Execute **Query 2**: Cross-ref\nbatch cert with contract terms
 activate DB #D1FAE5
-    DB --[#059669]> PROC : Contract CTR-2025-BORG-01\n100% warranty + \$10K base penalty
+    DB --[#059669]> PROC : Contract CTR-2025-BORG-01\n100% warranty + ₹10K base penalty
 deactivate DB
 
-PROC -[#D97706]> DB : Generate **RMA-2026-BORG-002**\nClaimed: **\$88,000.00** (Full Refund)
+PROC -[#D97706]> DB : Generate **RMA-2026-BORG-002**\nClaimed: **₹88,000.00** (Full Refund)
 PROC -[#E11D48]> VENDOR : Transmit formal RMA notice\nAttach CoA failure evidence
 
 ' ==============================================================================
@@ -104,7 +104,7 @@ PROC -[#E11D48]> VENDOR : Transmit formal RMA notice\nAttach CoA failure evidenc
 group Automated Financial Engine
     PROC -[#7C3AED]> DB : Execute **Query 3**: Generate\nPenalty Debit Memo
     activate DB #D1FAE5
-        DB -[#166534]> DB : Insert **penalty_invoices**\nBase: \$10,000 | Downtime: \$15,000\n**Total: \$25,000 (DEBIT-2026-002)**
+        DB -[#166534]> DB : Insert **penalty_invoices**\nBase: ₹10,000 | Downtime: ₹15,000\n**Total: ₹25,000 (DEBIT-2026-002)**
     deactivate DB
 end
 
@@ -118,7 +118,7 @@ VENDOR -[#059669]> PROC : Acknowledge liability\nApprove credit deduction
 
 PROC -[#059669]> DB : Update settlement_status = **APPROVED**\nUpdate payment = **DEDUCTED_FROM_PAYABLE**
 activate DB #D1FAE5
-    DB -[#059669]> DB : **v_financial_recovery_summary** refreshes\nTotal = \$88K (RMA) + \$25K (Penalty)\n= **\$113,000 recovered**
+    DB -[#059669]> DB : **v_financial_recovery_summary** refreshes\nTotal = ₹88K (RMA) + ₹25K (Penalty)\nRecovered: **₹1,13,000 total**
     DB -[#7C3AED]> DB : Audit trail sealed\nTimestamp + User ID logged
 deactivate DB
 deactivate BAY

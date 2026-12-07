@@ -144,7 +144,7 @@ state "SUPPLIER SETTLEMENT" as SETTLEMENT #F5F3FF ##7C3AED {
 SETTLEMENT -[#166534,bold]-> DEBIT_MEMO : Debit Memo generated
 
 state "PENALTY DEBIT MEMO" as DEBIT_MEMO #BBF7D0 ##166534 {
-    DEBIT_MEMO : <&dollar>  Base penalty + downtime fee
+    DEBIT_MEMO : <b>₹</b>  Base penalty + downtime fee
     DEBIT_MEMO : Invoice number assigned
     DEBIT_MEMO : Linked to RMA & incident
 }

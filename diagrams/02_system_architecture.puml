@@ -74,25 +74,26 @@ rectangle "**TIER 3  —  ACID-Compliant Relational Database Engine**" as TIER3 
     database "  **VQCMS Primary Database**\n  PostgreSQL / SQLite 3  " as DB #ECFDF5 {
     }
 
-    rectangle "**Relational Tables** (14 | 3NF/BCNF)" as TBLS #A7F3D0 {
-        rectangle "suppliers\ncontracts\ncomponents" as t_master #D1FAE5
+    rectangle "**Relational Tables** (16 | 3NF/BCNF)" as TBLS #A7F3D0 {
+        rectangle "plants · suppliers\ncontracts · quality_standards\ncomponents" as t_master #D1FAE5
         rectangle "purchase_orders\npo_line_items\nshipment_receipts" as t_proc #D1FAE5
-        rectangle "qc_inspectors\ninspection_records\nbatch_quarantines" as t_qa #D1FAE5
-        rectangle "downtime_incidents\nrma_claims\npenalty_invoices" as t_fin #D1FAE5
+        rectangle "qc_inspectors · inspection_records\ndefect_logs · batch_quarantines" as t_qa #D1FAE5
+        rectangle "downtime_incidents · rma_claims\npenalty_invoices · audit_log" as t_fin #D1FAE5
     }
 
-    rectangle "<&calculator>  **Engine Triggers**" as TRIGS #FEF3C7 {
+    rectangle "<&calculator>  **6 Engine Triggers**" as TRIGS #FEF3C7 {
         rectangle "trg_auto_calculate_ppm\n//Auto PPM on INSERT//" as trg1 #FDE68A
-        rectangle "trg_audit_quarantine\n//Immutable State Logger//" as trg2 #FDE68A
+        rectangle "trg_guard_quarantine_release\n& trg_retain_inspection_*" as trg2 #FDE68A
+        rectangle "trg_audit_quarantine_insert/update\n//Immutable State Logger//" as trg3 #FDE68A
     }
 
-    rectangle "<&eye>  **Operational Views**" as VIEWS #E0F2FE {
+    rectangle "<&eye>  **Operational Views (3)**" as VIEWS #E0F2FE {
         rectangle "v_supplier_quality_scorecard" as v1 #BAE6FD
         rectangle "v_active_quarantine_dashboard" as v2 #BAE6FD
         rectangle "v_financial_recovery_summary" as v3 #BAE6FD
     }
 
-    rectangle "<&spreadsheet>  **Performance Indexes**\nB-Tree on lot_number, date, status, supplier" as IDX #F1F5F9
+    rectangle "<&spreadsheet>  **11 Performance B-Tree Indexes**\nB-Tree on lot_number, date, status, defect_logs, supplier" as IDX #F1F5F9
     rectangle "<&book>  **Compliance Audit Ledger**\ncompliance_audit_log (IATF 16949 / ISO 9001)" as AUDIT #FFE4E6
 }
 
