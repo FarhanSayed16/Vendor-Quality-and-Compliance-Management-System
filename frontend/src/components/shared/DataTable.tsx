@@ -2,7 +2,7 @@
 
 import React from "react";
 import type { CellValue } from "@/lib/db";
-import { humanizeSqlIdentifier } from "@/lib/formatters";
+import { formatInr, humanizeSqlIdentifier } from "@/lib/formatters";
 import { Badge } from "./Badge";
 
 const STATUS_WORDS =
@@ -42,7 +42,7 @@ function formatCellValue(col: string, val: CellValue): React.ReactNode {
   ) {
     return (
       <span className="font-sans tabular-nums font-bold text-cherry-text">
-        ${val.toLocaleString()}
+        {formatInr(val)}
       </span>
     );
   }
@@ -50,7 +50,7 @@ function formatCellValue(col: string, val: CellValue): React.ReactNode {
   if (typeof val === "number") {
     return (
       <span className="font-sans tabular-nums font-semibold text-ink">
-        {val.toLocaleString()}
+        {val.toLocaleString("en-IN")}
       </span>
     );
   }

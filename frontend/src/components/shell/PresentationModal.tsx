@@ -11,7 +11,7 @@ const WALKTHROUGH_STEPS = [
     href: "/",
     title: "Overview — Problem Crisis & Financial Recovery",
     summary:
-      "Frame Precision Auto Parts' 14% assembly stoppage crisis, inspect the $171K / $243.5K enforced recovery gauge, and trace LOT-2026-BORG-7890 end to end.",
+      "Frame Precision Auto Parts' 14% assembly stoppage crisis, inspect the ₹1.71L / ₹2.44L enforced recovery gauge, and trace LOT-2026-BORG-7890 end to end.",
   },
   {
     step: "2",
@@ -124,7 +124,7 @@ export function PresentationModal({
             <p className="mt-0.5 text-[11.5px] leading-snug text-ink-body">
               Isolated plant spreadsheets prevented dock-to-contract tracing,
               causing a <strong className="text-ink">14% downtime spike</strong>{" "}
-              ($6,000/hr stoppages) across Detroit, Stuttgart, Chennai &amp;
+              (₹6,000/hr stoppages) across Detroit, Stuttgart, Chennai &amp;
               Shanghai.
             </p>
           </div>

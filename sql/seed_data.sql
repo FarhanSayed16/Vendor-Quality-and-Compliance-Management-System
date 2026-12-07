@@ -30,7 +30,7 @@ INSERT INTO supplier_contracts (contract_id, supplier_id, contract_code, start_d
 (3, 3, 'CTR-2025-MAGNA-01', '2025-03-01', '2028-02-28', 75, 4200.00, 95.00, 'Drivetrain supply; downtime compensation charged per minute of line stoppage.'),
 (4, 4, 'CTR-2025-ZF-01', '2025-02-01', '2027-01-31', 70, 5000.00, 100.00, 'Transmission systems; exceeding 70 PPM triggers automatic 15% invoice holdback.'),
 (5, 5, 'CTR-2025-AISIN-01', '2025-01-15', '2027-01-14', 50, 4000.00, 100.00, 'High-precision DCT components; mandatory CoA required with every shipment lot.'),
-(6, 6, 'CTR-2025-BORG-01', '2025-04-01', '2027-03-31', 90, 6000.00, 100.00, 'Turbos & thermal modules; $6,000/hr line stoppage liability + full RMA warranty.'),
+(6, 6, 'CTR-2025-BORG-01', '2025-04-01', '2027-03-31', 90, 6000.00, 100.00, 'Turbos & thermal modules; ₹6,000/hr line stoppage liability + full RMA warranty.'),
 (7, 7, 'CTR-2025-BHARAT-01', '2025-01-01', '2027-12-31', 80, 3500.00, 100.00, 'Forged steel parts; defect PPM above 80 incurs full-lot debit memo chargeback.'),
 (8, 8, 'CTR-2025-SCHAEF-01', '2025-05-01', '2027-04-30', 85, 4800.00, 90.00, 'Roller bearings; defective parts replaced within 5 calendar days at vendor cost.');
 

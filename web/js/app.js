@@ -31,6 +31,12 @@ const PAGE_TITLES = {
   proof: 'Group 12 Proof Map & Viva Q&A'
 };
 
+function formatInr(amount, opts) {
+  const num = Number(amount || 0);
+  const abs = Math.abs(num);
+  return (num < 0 ? '-₹' : '₹') + abs.toLocaleString('en-IN', opts);
+}
+
 let activeTab = 'overview';
 let activeSchemaSubtab = 'erd';
 
@@ -193,13 +199,13 @@ async function updateOverviewKPIs() {
     const approved = rmas.filter(r => r[8] === 'APPROVED').reduce((s, r) => s + Number(r[6] || 0), 0);
     const penalties = t.penalty_invoices.rows.reduce((s, r) => s + Number(r[8] || 0), 0);
     const mins = t.downtime_incidents.rows.reduce((s, r) => s + Number(r[6] || 0), 0);
-    setTxt('kpi-claimed', '$' + claimed.toLocaleString());
-    setTxt('kpi-settled', '$' + settled.toLocaleString());
-    setTxt('kpi-penalties', '$' + penalties.toLocaleString());
+    setTxt('kpi-claimed', formatInr(claimed));
+    setTxt('kpi-settled', formatInr(settled));
+    setTxt('kpi-penalties', formatInr(penalties));
     setTxt('kpi-downtime', mins + ' min');
-    setTxt('hero-enforced', '$' + (settled + approved + penalties).toLocaleString());
-    setTxt('hero-settled-penalties', '$' + (settled + penalties).toLocaleString());
-    setTxt('hero-claimed-pipeline', '$' + (claimed + penalties).toLocaleString());
+    setTxt('hero-enforced', formatInr(settled + approved + penalties));
+    setTxt('hero-settled-penalties', formatInr(settled + penalties));
+    setTxt('hero-claimed-pipeline', formatInr(claimed + penalties));
   } else {
     const [cComp, cSup, cPlt, cQuar, cFin, cPen, cDt] = await Promise.all([
       runLiveQuery('SELECT COUNT(*) FROM components'),
@@ -219,19 +225,19 @@ async function updateOverviewKPIs() {
       const settled = Number(cFin.rows[0][1] || 0);
       const approved = Number(cFin.rows[0][2] || 0);
       const penalties = Number((cPen.rows[0] && cPen.rows[0][0]) || 0);
-      setTxt('kpi-claimed', '$' + claimed.toLocaleString());
-      setTxt('kpi-settled', '$' + settled.toLocaleString());
-      setTxt('kpi-penalties', '$' + penalties.toLocaleString());
-      setTxt('hero-enforced', '$' + (settled + approved + penalties).toLocaleString());
-      setTxt('hero-settled-penalties', '$' + (settled + penalties).toLocaleString());
-      setTxt('hero-claimed-pipeline', '$' + (claimed + penalties).toLocaleString());
+      setTxt('kpi-claimed', formatInr(claimed));
+      setTxt('kpi-settled', formatInr(settled));
+      setTxt('kpi-penalties', formatInr(penalties));
+      setTxt('hero-enforced', formatInr(settled + approved + penalties));
+      setTxt('hero-settled-penalties', formatInr(settled + penalties));
+      setTxt('hero-claimed-pipeline', formatInr(claimed + penalties));
     }
     if (cDt.rows[0]) {
       const mins = Number(cDt.rows[0][0] || 0);
       const cost = Number(cDt.rows[0][1] || 0);
       setTxt('kpi-downtime', mins + ' min');
       const sub = document.getElementById('kpi-downtime-sub');
-      if (sub) sub.innerHTML = `<strong style="color:var(--morello);">$${cost.toLocaleString()}</strong> direct stoppage loss`;
+      if (sub) sub.innerHTML = `<strong style="color:var(--morello);">${formatInr(cost)}</strong> direct stoppage loss`;
     }
   }
 
@@ -363,7 +369,7 @@ async function renderBatchTraceability(lotNumber) {
     <div class="trace-node" style="--node-tone:${PALETTE.morello};">
       <div class="kpi-label" style="color:var(--morello);">6. Containment &amp; RMA</div>
       <div style="font-weight:700; margin:0.25rem 0;">${escHtml(data.qStatus)} (${escHtml(data.qBay)})</div>
-      <div class="font-mono" style="color:var(--roast-muted);">${escHtml(data.rmaNo)} ${data.debitAmt ? '· $' + Number(data.debitAmt).toLocaleString() : ''}</div>
+      <div class="font-mono" style="color:var(--roast-muted);">${escHtml(data.rmaNo)} ${data.debitAmt ? '· ' + formatInr(data.debitAmt) : ''}</div>
     </div>`;
 }
 
@@ -414,7 +420,7 @@ async function renderPlantTelemetryMatrix() {
         <td class="font-mono">${bays} Bays</td>
         <td class="font-mono">${cnt}</td>
         <td class="font-mono" style="font-weight:700; color:${fpy < 50 ? 'var(--morello)' : 'var(--roast)'};">${fpy}%</td>
-        <td class="font-mono" style="font-weight:700; color:${mins > 0 ? 'var(--morello)' : 'var(--roast)'};">${mins} min ($${Number(cost).toLocaleString()})</td>
+        <td class="font-mono" style="font-weight:700; color:${mins > 0 ? 'var(--morello)' : 'var(--roast)'};">${mins} min (${formatInr(cost)})</td>
         <td>${lotHtml}</td>
       </tr>`;
   }).join('');
@@ -799,9 +805,9 @@ function formatCell(col, val) {
   }
   if (typeof val === 'number') {
     if (c.includes('amount') || c.includes('cost') || c.includes('penalty') || c.includes('fee') || c.includes('claim') || c.includes('balance') || c.includes('loss') || c.includes('price')) {
-      return `<span class="font-mono" style="font-weight:700;">$${val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`;
+      return `<span class="font-mono" style="font-weight:700;">${formatInr(val, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`;
     }
-    return `<span class="font-mono" style="font-weight:700;">${val.toLocaleString()}</span>`;
+    return `<span class="font-mono" style="font-weight:700;">${val.toLocaleString('en-IN')}</span>`;
   }
   return s;
 }
@@ -1120,7 +1126,7 @@ async function renderOpenRmaTable() {
   el.innerHTML = `
     <table class="data-table">
       <thead><tr><th>RMA #</th><th>Supplier</th><th>Lot</th><th>Pending</th><th>Status</th><th>Dispute</th></tr></thead>
-      <tbody>${rows.map(r => `<tr><td class="font-mono" style="font-weight:700;">${escHtml(r[0])}</td><td>${escHtml(String(r[1]).split(' ')[0])}</td><td class="font-mono">${escHtml(r[2])}</td><td class="font-mono">$${Number(r[6]).toLocaleString()}</td><td>${formatCell('status', r[7])}</td><td>${formatCell('status', r[9])}</td></tr>`).join('')}</tbody>
+      <tbody>${rows.map(r => `<tr><td class="font-mono" style="font-weight:700;">${escHtml(r[0])}</td><td>${escHtml(String(r[1]).split(' ')[0])}</td><td class="font-mono">${escHtml(r[2])}</td><td class="font-mono">${formatInr(r[6])}</td><td>${formatCell('status', r[7])}</td><td>${formatCell('status', r[9])}</td></tr>`).join('')}</tbody>
     </table>`;
 }
 
@@ -1202,7 +1208,7 @@ async function renderQuarantineBoard() {
   if (!el) return;
   const rows = dbMode === 'snapshot' ? VQCMS_SNAPSHOT.views.v_active_quarantine_dashboard.rows : (await runLiveQuery('SELECT * FROM v_active_quarantine_dashboard ORDER BY quarantine_id ASC')).rows;
   el.innerHTML = rows.length
-    ? `<table class="data-table"><thead><tr><th>Plant</th><th>Lot</th><th>Bay</th><th>Qty</th><th>Hold Value</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr style="cursor:pointer;" onclick="selectAuditLot('${escHtml(r[6])}')"><td class="font-mono" style="font-weight:700;">${escHtml(r[1])}</td><td class="font-mono">${escHtml(r[6])}</td><td class="font-mono">${escHtml(r[8])}</td><td class="font-mono">${Number(r[7]).toLocaleString()}</td><td class="font-mono" style="font-weight:700; color:var(--morello);">$${Number(r[14]).toLocaleString()}</td><td>${formatCell('status', r[11])}</td></tr>`).join('')}</tbody></table>`
+    ? `<table class="data-table"><thead><tr><th>Plant</th><th>Lot</th><th>Bay</th><th>Qty</th><th>Hold Value</th><th>Status</th></tr></thead><tbody>${rows.map(r => `<tr style="cursor:pointer;" onclick="selectAuditLot('${escHtml(r[6])}')"><td class="font-mono" style="font-weight:700;">${escHtml(r[1])}</td><td class="font-mono">${escHtml(r[6])}</td><td class="font-mono">${escHtml(r[8])}</td><td class="font-mono">${Number(r[7]).toLocaleString('en-IN')}</td><td class="font-mono" style="font-weight:700; color:var(--morello);">${formatInr(r[14])}</td><td>${formatCell('status', r[11])}</td></tr>`).join('')}</tbody></table>`
     : '<div style="padding:1.25rem; text-align:center; font-size:0.78rem; color:var(--roast-muted);">No open quarantine holds.</div>';
 }
 

@@ -276,7 +276,7 @@ export const PROOF_MEMBERS: ProofMember[] = [
     ruleLabel: "View",
     ruleDetail: "Non-fan-out v_financial_recovery_summary",
     prediction:
-      "BorgWarner accumulates $132K warranty claims + $39K line stoppage memos.",
+      "BorgWarner accumulates ₹1.32L warranty claims + ₹39k line stoppage memos.",
     href: "/workbench?q=3",
     ctaLabel: "Run Query 3 Debit Memos →",
     variant: "roast",
@@ -339,7 +339,7 @@ export const VIVA_QUESTIONS: VivaQuestion[] = [
     question:
       "3. Why did v_financial_recovery_summary aggregate RMA & penalties in CTEs?",
     answer:
-      "Joining suppliers simultaneously to both rma_claims and penalty_invoices produces a M:N Cartesian fan-out that doubles claimed totals. Pre-aggregating inside CTEs computes exact verified totals ($204,500 RMA claimed + $39,000 stoppage penalties).",
+      "Joining suppliers simultaneously to both rma_claims and penalty_invoices produces a M:N Cartesian fan-out that doubles claimed totals. Pre-aggregating inside CTEs computes exact verified totals (₹2,04,500 RMA claimed + ₹39,000 stoppage penalties).",
   },
   {
     id: 4,
@@ -416,7 +416,7 @@ export const CORE_FORMULAS = [
   {
     name: "Assembly Stoppage Debit",
     expr: "Base Penalty + ((Downtime Minutes / 60.0) × Hourly Penalty Rate)",
-    note: "Applied in Query 3 across Stuttgart (90m -> $14k) and Detroit (150m -> $25k).",
+    note: "Applied in Query 3 across Stuttgart (90m -> ₹14k) and Detroit (150m -> ₹25k).",
   },
   {
     name: "First-Pass Yield (FPY %)",

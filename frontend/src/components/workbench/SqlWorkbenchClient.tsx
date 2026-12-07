@@ -31,7 +31,11 @@ import { DataTable } from "@/components/shared/DataTable";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { useDatabase } from "@/context/DatabaseProvider";
 import { executeWasmSql, type QueryResult } from "@/lib/db";
-import { formatCompactNumber, humanizeSqlIdentifier } from "@/lib/formatters";
+import {
+  formatCompactNumber,
+  formatInr,
+  humanizeSqlIdentifier,
+} from "@/lib/formatters";
 import { NAMED_VIEWS, QUERIES } from "@/lib/queries";
 import { TABLE_META } from "@/lib/schemaMeta";
 
@@ -69,7 +73,7 @@ function WorkbenchAutoTooltip({
       <div className="mt-1 flex items-center justify-between gap-4 tabular-nums">
         <span className="text-smoke">{metricLabel}:</span>
         <strong className={d.value > 0 ? "text-cherry-text" : "text-platinum"}>
-          {isCurrency ? `$${d.value.toLocaleString()}` : d.value.toLocaleString()}
+          {isCurrency ? formatInr(d.value) : d.value.toLocaleString("en-IN")}
         </strong>
       </div>
     </div>
@@ -701,8 +705,8 @@ function SqlWorkbenchSession({
                   <span className="text-cherry-text">
                     Peak:{" "}
                     {autoChartData.isCurrency
-                      ? `$${autoChartData.peak.toLocaleString()}`
-                      : autoChartData.peak.toLocaleString()}
+                      ? formatInr(autoChartData.peak)
+                      : autoChartData.peak.toLocaleString("en-IN")}
                   </span>
                   <span className="text-smoke">·</span>
                   <span className="text-ink-body">

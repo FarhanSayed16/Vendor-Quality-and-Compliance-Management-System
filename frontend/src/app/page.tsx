@@ -7,6 +7,7 @@ import { Badge } from "@/components/shared/Badge";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { useDatabase } from "@/context/DatabaseProvider";
 import { executeWasmSql } from "@/lib/db";
+import { formatCompactNumber, formatInr } from "@/lib/formatters";
 
 interface OverviewMetrics {
   componentsCount: number;
@@ -245,7 +246,7 @@ export default function OverviewPage() {
         icon={ShieldCheck}
         eyebrow="Precision Auto Parts · MCA DBMS Team 12 · K J Somaiya"
         title="Vendor Quality & Compliance Engine"
-        description="Replacing isolated plant spreadsheets behind a 14% downtime crisis ($6,000/hr stoppages) with 16 BCNF tables, 6 triggers, and dock-to-contract cost recovery."
+        description="Replacing isolated plant spreadsheets behind a 14% downtime crisis (₹6,000/hr stoppages) with 16 BCNF tables, 6 triggers, and dock-to-contract cost recovery."
         actions={
           <>
             <Link
@@ -290,7 +291,7 @@ export default function OverviewPage() {
           </div>
           <div className="mt-1 text-xs text-smoke">
             <span className="font-semibold tabular-nums text-cherry-text">
-              ${metrics.downtimeCost.toLocaleString()}
+              {formatInr(metrics.downtimeCost)}
             </span>{" "}
             direct line stoppage
           </div>
@@ -305,7 +306,7 @@ export default function OverviewPage() {
             <span className="text-sm font-semibold text-smoke">Lots Held</span>
           </div>
           <div className="mt-1 text-xs tabular-nums text-smoke">
-            {metrics.quarantinedUnits.toLocaleString()} units under release guard
+            {metrics.quarantinedUnits.toLocaleString("en-IN")} units under release guard
           </div>
         </div>
 
@@ -314,11 +315,11 @@ export default function OverviewPage() {
             Warranty Claimed
           </div>
           <div className="font-display tabular-nums mt-1 text-2xl font-bold text-ink">
-            ${metrics.claimedAmount.toLocaleString()}
+            {formatInr(metrics.claimedAmount)}
           </div>
           <div className="mt-1 text-xs tabular-nums text-smoke">
-            ${metrics.settledAmount.toLocaleString()} settled + $
-            {metrics.penaltiesAmount.toLocaleString()} debits
+            {formatInr(metrics.settledAmount)} settled +{" "}
+            {formatInr(metrics.penaltiesAmount)} debits
           </div>
         </div>
       </section>
@@ -373,9 +374,9 @@ export default function OverviewPage() {
                 x="100"
                 y="84"
                 textAnchor="middle"
-                className="font-display fill-ink text-[30px] font-bold"
+                className="font-display fill-ink text-[28px] font-bold"
               >
-                ${Math.round(enforcedTotal / 1000)}K
+                {formatCompactNumber(enforcedTotal, true)}
               </text>
               <text
                 x="100"
@@ -388,9 +389,9 @@ export default function OverviewPage() {
             </svg>
             <div className="mt-1 text-xs tabular-nums text-smoke">
               <strong className="text-ink">
-                ${enforcedTotal.toLocaleString()}
+                {formatInr(enforcedTotal)}
               </strong>{" "}
-              of ${pipelineTotal.toLocaleString()} total pipeline
+              of {formatInr(pipelineTotal)} total pipeline
             </div>
           </div>
 
@@ -400,7 +401,7 @@ export default function OverviewPage() {
                 Settled
               </div>
               <div className="mt-0.5 text-sm font-bold tabular-nums text-ink">
-                ${metrics.settledAmount.toLocaleString()}
+                {formatInr(metrics.settledAmount)}
               </div>
             </div>
             <div className="px-2">
@@ -408,7 +409,7 @@ export default function OverviewPage() {
                 Approved RMA
               </div>
               <div className="mt-0.5 text-sm font-bold tabular-nums text-ink-body">
-                ${metrics.approvedAmount.toLocaleString()}
+                {formatInr(metrics.approvedAmount)}
               </div>
             </div>
             <div className="px-2">
@@ -416,7 +417,7 @@ export default function OverviewPage() {
                 Debit Memos
               </div>
               <div className="mt-0.5 text-sm font-bold tabular-nums text-cherry-text">
-                ${metrics.penaltiesAmount.toLocaleString()}
+                {formatInr(metrics.penaltiesAmount)}
               </div>
             </div>
           </div>
@@ -603,7 +604,7 @@ export default function OverviewPage() {
               title={`${trace.qStatus} (${trace.qBay})`}
               meta={
                 trace.debitAmt
-                  ? `${trace.rmaNo} · $${trace.debitAmt.toLocaleString()} debit`
+                  ? `${trace.rmaNo} · ${formatInr(trace.debitAmt)} debit`
                   : trace.rmaNo
               }
             />
@@ -684,7 +685,7 @@ export default function OverviewPage() {
                       p.downtimeMinutes > 0 ? "text-cherry-text" : "text-smoke"
                     }`}
                   >
-                    {p.downtimeMinutes} min (${p.downtimeCost.toLocaleString()})
+                    {p.downtimeMinutes} min ({formatInr(p.downtimeCost)})
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1.5">
