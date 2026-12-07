@@ -16,7 +16,7 @@
 This project delivers a relational database architecture, comprehensive technical documentation, and an analytical query suite for **Precision Auto Parts**, an automotive OEM sourcing **4,200 unique engine and transmission components** across **185 global Tier-1 and Tier-2 suppliers** operating across **4 manufacturing plants** (Detroit, Stuttgart, Chennai, Shanghai).
 
 ### The Business Crisis
-- **Rising Defect Rates:** Surging component defect rates on active assembly lines led to a **14% increase in factory downtime** and multimillion-dollar vehicle recall risks.
+- **Rising Defect Rates:** Surging component defect rates on active assembly lines led to a **14% increase in factory downtime** and multi-crore (₹) vehicle recall risks.
 - **Spreadsheet Data Silos:** Batch inspection certs were recorded in isolated Excel workbooks across the 4 plants.
 - **Missed Warranty Recovery:** When defective lots halted production lines, procurement officers could not cross-reference batch inspection certs with supplier contracts to recover warranty refunds or charge back downtime costs.
 - **Subjective Vendor Scoring:** Lack of unified metrics for defect Parts-Per-Million (PPM), delivery timelines, and Return Merchandise Authorization (RMA) resolution.
@@ -105,7 +105,7 @@ DBMS_Team_12/
 | **3. Document Scope & Out-of-Scope** | [01_requirements_specification.md](file:///d:/DBMS_Team_12/docs/01_requirements_specification.md#L57-L95) | Deliberate boundaries separating quality engine from banking gateways & CNC lines. |
 | **4. Relational Normalization** | [02_data_model_and_architecture.md](file:///d:/DBMS_Team_12/docs/02_data_model_and_architecture.md#L11-L60) | Formal progression: 1NF (atomic values), 2NF (no partial deps), 3NF/BCNF (no transitive deps). |
 | **5. ER Diagram & Visual Design** | [02_data_model_and_architecture.md](file:///d:/DBMS_Team_12/docs/02_data_model_and_architecture.md#L62-L290) | Both **Mermaid ER** (browser-native) and **PlantUML** (vector theme) models with cardinalities. |
-| **6. Identify Attributes & Design Tables** | [sql/schema.sql](file:///d:/DBMS_Team_12/sql/schema.sql#L36-L200) | 14 Relational tables with strict `CHECK`, `NOT NULL`, `UNIQUE`, and `FK RESTRICT` constraints. |
+| **6. Identify Attributes & Design Tables** | [sql/schema.sql](file:///d:/DBMS_Team_12/sql/schema.sql#L36-L290) | 16 Relational tables with strict `CHECK`, `NOT NULL`, `UNIQUE`, and `FK RESTRICT` constraints. |
 | **7. Calculate Real-Time Supplier PPM** | [sql/queries.sql](file:///d:/DBMS_Team_12/sql/queries.sql#L10-L38) | SQL formula: `(Defects / Sample Size) * 1,000,000` compared to contractual threshold. |
 | **8. Automated Penalty Invoicing** | [sql/queries.sql](file:///d:/DBMS_Team_12/sql/queries.sql#L68-L98) | Computes line stoppage fee: `(downtime_minutes / 60) * hourly_penalty` + base fee. |
 | **9. Batch Quarantine & RMA Audit Trail** | [sql/queries.sql](file:///d:/DBMS_Team_12/sql/queries.sql#L100-L135) | Multi-table audit trail tracking dock delivery $\to$ quarantine hold $\to$ RMA settlement. |
@@ -136,21 +136,23 @@ graph LR
     BQ -.-> AL[Audit Log]
 ```
 
-### Relational Schema Tables:
+### Relational Schema Tables (16 Tables):
 1. `plants`: 4 manufacturing facilities with dock capacities and location data.
 2. `suppliers`: 185 Tier-1 and Tier-2 suppliers with ISO status, compliance scores, and status flags.
 3. `supplier_contracts`: SLAs, maximum allowable PPM thresholds, and hourly downtime penalty rates.
-4. `components`: 4,200 parts cataloged with criticality tiers (A: Safety Critical, B: Functional, C: Standard).
-5. `purchase_orders`: Multi-plant procurement contracts and orders.
-6. `po_line_items`: Line item breakdown linking parts to purchase orders.
-7. `shipment_receipts`: Physical dock deliveries, lot numbers, bills of lading, and carrier tracking.
-8. `qc_inspectors`: Quality control personnel across all plants with certification credentials.
-9. `inspection_records`: Quality inspection results, defect classification, and automated PPM scoring.
-10. `batch_quarantines`: Containment isolation of suspect lots into warehouse quarantine bays.
-11. `downtime_incidents`: Assembly line stoppage tracking, downtime minutes, and factory stoppage losses.
-12. `rma_claims`: Formal warranty refund claims and replacement tracking with vendors.
-13. `penalty_invoices`: Automated financial debit memos issued against vendor payables.
-14. `compliance_audit_log`: Immutable ledger tracking every quarantine state transition.
+4. `quality_standards`: IATF 16949 baseline tolerances & sampling requirements per criticality tier (A/B/C).
+5. `components`: 4,200 parts cataloged with criticality tiers (A: Safety Critical, B: Functional, C: Standard).
+6. `purchase_orders`: Multi-plant procurement contracts and orders.
+7. `po_line_items`: Line item breakdown linking parts to purchase orders.
+8. `shipment_receipts`: Physical dock deliveries, lot numbers, bills of lading, and carrier tracking.
+9. `qc_inspectors`: Quality control personnel across all plants with certification credentials.
+10. `inspection_records`: Quality inspection results, defect classification, automated PPM scoring, corrective actions & dispute state.
+11. `defect_logs`: Normalized atomic defect entries (`DEFECT` entity) linked per inspection.
+12. `batch_quarantines`: Containment isolation of suspect lots into warehouse quarantine bays with QA release authorization.
+13. `downtime_incidents`: Assembly line stoppage tracking, downtime minutes, and factory stoppage losses.
+14. `rma_claims`: Formal warranty refund claims and replacement tracking with vendors.
+15. `penalty_invoices`: Automated financial debit memos issued against vendor payables.
+16. `compliance_audit_log`: Immutable ledger tracking every quarantine state transition.
 
 ---
 
@@ -176,7 +178,7 @@ sqlite3 vqcms.db ".read sql/schema.sql"
 # 2. Populate realistic automotive seed data
 sqlite3 vqcms.db ".read sql/seed_data.sql"
 
-# 3. Execute the 11 analytical business queries
+# 3. Execute the 14 analytical business queries
 sqlite3 vqcms.db ".read sql/queries.sql"
 ```
 

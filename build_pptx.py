@@ -306,17 +306,17 @@ def build_presentation(source_path, target_path):
     tf_ros = roster_box.text_frame
     tf_ros.word_wrap = True
     p_r1 = tf_ros.paragraphs[0]
-    p_r1.text = "TEAM 12 TECHNICAL ROLE ALLOCATION (6 MEMBERS · 2 SLIDES PER MEMBER):"
+    p_r1.text = "TEAM 12 TECHNICAL ROLE ALLOCATION (MCA 2026–2028 · 6 MEMBERS · 2 SLIDES PER MEMBER):"
     p_r1.font.bold = True
     p_r1.font.size = Pt(11)
     p_r1.font.color.rgb = COLOR_CRIMSON
     p_r2 = tf_ros.add_paragraph()
-    p_r2.text = "• Member 1: Business Domain & Requirements (S2-3)   • Member 2: Data Architect & Normalization (S4-5)   • Member 3: Schema & Engine Triggers (S6-7)"
-    p_r2.font.size = Pt(10.5)
+    p_r2.text = "• M1 [53] Thakur Nancy Pramod: Domain & Requirements (S2-3)   • M2 [33] Parab Aditya Rajaram: 16-Table ERD & Norm (S4-5)   • M3 [46] Shukla Pratik: DDL & Triggers (S6-7)"
+    p_r2.font.size = Pt(9.8)
     p_r2.font.color.rgb = COLOR_CHARCOAL
     p_r3 = tf_ros.add_paragraph()
-    p_r3.text = "• Member 4: SQL & Financial Recovery Lead (S8-9)   • Member 5: Advanced Analytics & Audit Lead (S10-11)   • Member 6: Enterprise Systems Lead (S12-13)"
-    p_r3.font.size = Pt(10.5)
+    p_r3.text = "• M4 [29] Myakal Ritesh Ganesh: SQL & Financial Recovery (S8-9)   • M5 [44] Sayed Farhan Faizan: Release Guards & Audit (S10-11)   • M6 [56] Unnikrishnan Saijith: Trends & Scale (S12-13)"
+    p_r3.font.size = Pt(9.8)
     p_r3.font.color.rgb = COLOR_CHARCOAL
 
     # =========================================================================
@@ -335,7 +335,7 @@ def build_presentation(source_path, target_path):
             ("Legacy Spreadsheet Silos", "Each plant recorded receiving dock batch inspections in isolated local Excel spreadsheets."),
             ("Zero Quality Telemetry", "Quality inspectors had no cross-plant visibility into recurring defect trends from the same supplier lots."),
             ("Robotic Line Jams", "Defective components reached active assembly lines undetected, jamming automated feeder robots."),
-            ("Financial Bleed", "Factory downtime charges accrued at $6,000/hour in idle assembly labor, directly damaging profitability.")
+            ("Financial Bleed", "Factory downtime charges accrued at ₹6,000/hour in idle assembly labor, directly damaging profitability.")
         ]
     )
 
@@ -345,7 +345,7 @@ def build_presentation(source_path, target_path):
     create_stat_card(s2, Emu(9400000), Emu(4150000), Emu(8300000), Emu(2300000),
         "240 Minutes Frozen", "Active Assembly Stoppage Duration", "150 min downtime in Detroit + 90 min in Stuttgart caused by defective turbo actuators.", COLOR_CRIMSON)
     create_stat_card(s2, Emu(9400000), Emu(6650000), Emu(8300000), Emu(2800000),
-        "$204,500 RMA Claims", "Unrecovered Supplier Warranty Balance", "Procurement could not link batch inspection sheets to contract terms to debit liable vendors.", COLOR_CHARCOAL)
+        "₹2,04,500 RMA Claims", "Unrecovered Supplier Warranty Balance", "Procurement could not link batch inspection sheets to contract terms to debit liable vendors.", COLOR_CHARCOAL)
 
     # =========================================================================
     # SLIDE 3: Domain Terminology & Operational Scope Boundaries (Member 1)
@@ -424,7 +424,7 @@ def build_presentation(source_path, target_path):
     cert_box.fill.fore_color.rgb = COLOR_CRIMSON
     cert_box.line.fill.background()
     p_cert = cert_box.text_frame.paragraphs[0]
-    p_cert.text = "CERTIFIED NORMALIZATION OUTCOME: 14 Relational Tables in 3NF / BCNF Guarantee Zero Data Redundancy and Zero Update Anomalies."
+    p_cert.text = "CERTIFIED NORMALIZATION OUTCOME: 16 Relational Tables in 3NF / BCNF Guarantee Zero Data Redundancy and Zero Update Anomalies."
     p_cert.font.name = FONT_HEADING
     p_cert.font.size = Pt(11)
     p_cert.font.bold = True
@@ -436,16 +436,16 @@ def build_presentation(source_path, target_path):
     # =========================================================================
     print("Formatting Slide 5...")
     s5 = prs.slides[4]
-    add_header(s5, "Crow's Foot Relational Data Model (14 Tables & 5 Clusters)", "Presented by: Member 2 · Relational Data Architect & Normalization Lead", 5)
+    add_header(s5, "Crow's Foot Relational Data Model (16 Tables & 5 Clusters)", "Presented by: Member 2 (Parab Aditya Rajaram · Roll 33) · Relational Data Architect", 5)
 
     create_card(s5, Emu(554000), Emu(1650000), Emu(8500000), Emu(7800000),
-        "5 FUNCTIONAL ENTITY CLUSTERS (14 NORMALIZED TABLES)",
+        "5 FUNCTIONAL ENTITY CLUSTERS (16 NORMALIZED TABLES)",
         [
-            ("1. Master Registries", "plants (4 facilities), suppliers (185 global vendors), components (4,200 catalog parts), supplier_contracts (versioned SLAs)."),
-            ("2. Procurement & Receiving", "purchase_orders (orders) -> po_line_items (bill of materials) -> shipment_receipts (dock receiving log)."),
-            ("3. Quality & Containment", "qc_inspectors (certified auditors) -> inspection_records (sample test math) -> batch_quarantines (containment bays)."),
-            ("4. Financial Recovery", "downtime_incidents (line stoppage tracking) -> rma_claims (warranty refund claims) -> penalty_invoices (debit memos)."),
-            ("5. Regulatory Compliance", "compliance_audit_log (immutable append-only ledger tracking all quarantine transitions with microsecond timestamps).")
+            ("1. Master Registries (5)", "plants (4 facilities), suppliers (185 vendors), quality_standards (IATF tolerances), components (4,200 parts), supplier_contracts (SLAs)."),
+            ("2. Procurement & Receiving (3)", "purchase_orders (orders) -> po_line_items (bill of materials) -> shipment_receipts (dock receiving log)."),
+            ("3. Quality & Containment (4)", "qc_inspectors (auditors) -> inspection_records (sample test math) -> defect_logs (taxonomy) -> batch_quarantines (containment bays)."),
+            ("4. Financial Recovery (3)", "downtime_incidents (line stoppage tracking) -> rma_claims (warranty refund claims) -> penalty_invoices (debit memos)."),
+            ("5. Regulatory Compliance (1)", "compliance_audit_log (immutable append-only ledger tracking all quarantine transitions with microsecond timestamps).")
         ]
     )
 
@@ -484,7 +484,7 @@ def build_presentation(source_path, target_path):
     )
 
     create_card(s6, Emu(9400000), Emu(1650000), Emu(8300000), Emu(7800000),
-        "REFERENTIAL INTEGRITY & 10 PERFORMANCE B-TREE INDEXES",
+        "REFERENTIAL INTEGRITY & 11 PERFORMANCE B-TREE INDEXES",
         [
             ("ON DELETE RESTRICT Policy", "Applied to suppliers, plants, components, and inspection_records. Prevents deleting vendors with active liabilities."),
             ("ON DELETE CASCADE Policy", "Applied to po_line_items to automatically clean up child lines if a draft PO header is canceled."),
@@ -503,13 +503,13 @@ def build_presentation(source_path, target_path):
     add_header(s7, "Database Triggers & Pre-Computed Operational Views", "Presented by: Member 3 · Database Engine Engineer", 7)
 
     create_card(s7, Emu(554000), Emu(1650000), Emu(8500000), Emu(7800000),
-        "AUTOMATED BUSINESS TRIGGERS (ZERO APP DEPENDENCY)",
+        "6 AUTOMATED ENGINE TRIGGERS (ZERO APP DEPENDENCY)",
         [
-            ("Trigger 1: trg_auto_calculate_ppm", "AFTER INSERT ON inspection_records. Automatically executes: calculated_ppm = (NEW.defect_count / NEW.sample_size) * 1,000,000.0."),
-            ("Uniform Arithmetic Guarantee", "Ensures standardized floating-point defect math whether data enters via barcode scanner, web portal, or Python script."),
-            ("Conditional Bypass Optimization", "WHEN NEW.calculated_ppm = 0.00 prevents redundant trigger execution during pre-calculated bulk historical imports."),
-            ("Trigger 2: trg_audit_quarantine_insert", "AFTER INSERT ON batch_quarantines. Automatically logs quarantine hold to compliance_audit_log with SYSTEM_TRIGGER author."),
-            ("Trigger 3: trg_audit_quarantine_update", "AFTER UPDATE OF status ON batch_quarantines. Permanently records state changes (HELD -> RMA_ISSUED -> SCRAPPED).")
+            ("trg_auto_calculate_ppm", "AFTER INSERT ON inspection_records. Automatically executes: calculated_ppm = (NEW.defect_count / NEW.sample_size) * 1,000,000.0."),
+            ("trg_guard_quarantine_release", "BEFORE UPDATE ON batch_quarantines. Blocks RELEASED transition without QA supervisor sign-off and verified corrective action."),
+            ("trg_retain_inspection_delete/update", "BEFORE DELETE / UPDATE locks historical defect metrics once disputed or quarantined (tamper-proof evidence)."),
+            ("trg_audit_quarantine_insert", "AFTER INSERT ON batch_quarantines. Logs quarantine hold to compliance_audit_log with SYSTEM_TRIGGER author."),
+            ("trg_audit_quarantine_update", "AFTER UPDATE OF status ON batch_quarantines. Permanently records state changes (HELD -> RELEASED / RMA_ISSUED).")
         ]
     )
 
@@ -549,8 +549,8 @@ def build_presentation(source_path, target_path):
         [
             ("Procurement Bottleneck Solved", "Eliminates weeks of manual paper searching by joining failed inspection certs directly with supplier_contracts."),
             ("Mathematical Formula", "enforceable_warranty_claim = quarantined_quantity * standard_cost * (warranty_coverage_pct / 100.0)."),
-            ("Live Batch LOT-2026-BORG-7890", "1,000 turbo actuators quarantined in BAY-Q-DET-04 @ $88.00 unit cost under 100% warranty coverage contract CTR-2025-BORG-01."),
-            ("Immediate Financial Recovery", "Generated enforceable warranty claim of $88,000.00 within 12 milliseconds of inspection failure."),
+            ("Live Batch LOT-2026-BORG-7890", "1,000 turbo actuators quarantined in BAY-Q-DET-04 @ ₹88.00 unit cost under 100% warranty coverage contract CTR-2025-BORG-01."),
+            ("Immediate Financial Recovery", "Generated enforceable warranty claim of ₹88,000.00 within 12 milliseconds of inspection failure."),
             ("Legal Enforceability", "Cross-references Certificate of Analysis (CoA) lab tests to ensure vendor liability is legally indisputable.")
         ]
     )
@@ -566,11 +566,11 @@ def build_presentation(source_path, target_path):
         "QUERY 3: DOWNTIME PENALTY CALCULATION & DEBIT MEMOS",
         [
             ("Mathematical Formula", "Total Penalty = Base Fee + ((Downtime Minutes / 60.0) * Hourly Stoppage Penalty Rate)."),
-            ("Incident 1 (Stuttgart Line #2)", "Defective BorgWarner Linkage (LOT-2026-BORG-7714) halted line for 90 minutes. 90/60 * $6,000/hr = $9,000 stoppage fee + $5,000 base fee."),
-            ("Debit Memo DEBIT-2026-001", "Automatically issued for $14,000.00. Payment Status: DEDUCTED_FROM_PAYABLE (Direct offset against pending payables)."),
-            ("Incident 2 (Detroit Line #1)", "Defective BorgWarner Turbo Actuator (LOT-2026-BORG-7890) froze line for 150 minutes. 150/60 * $6,000/hr = $15,000 stoppage fee + $10,000 base fee."),
-            ("Debit Memo DEBIT-2026-002", "Automatically issued for $25,000.00. Payment Status: ISSUED (Enforceable commercial debit memo)."),
-            ("Total Recovered Balance", "$39,000.00 in direct line downtime penalties debited against liable vendors.")
+            ("Incident 1 (Stuttgart Line #2)", "Defective BorgWarner Linkage (LOT-2026-BORG-7714) halted line for 90 minutes. 90/60 * ₹6,000/hr = ₹9,000 stoppage fee + ₹5,000 base fee."),
+            ("Debit Memo DEBIT-2026-001", "Automatically issued for ₹14,000.00. Payment Status: DEDUCTED_FROM_PAYABLE (Direct offset against pending payables)."),
+            ("Incident 2 (Detroit Line #1)", "Defective BorgWarner Turbo Actuator (LOT-2026-BORG-7890) froze line for 150 minutes. 150/60 * ₹6,000/hr = ₹15,000 stoppage fee + ₹10,000 base fee."),
+            ("Debit Memo DEBIT-2026-002", "Automatically issued for ₹25,000.00. Payment Status: ISSUED (Enforceable commercial debit memo)."),
+            ("Total Recovered Balance", "₹39,000.00 in direct line downtime penalties debited against liable vendors.")
         ]
     )
 
@@ -578,11 +578,11 @@ def build_presentation(source_path, target_path):
         "QUERY 5: FACTORY DOWNTIME LOSSES BY PLANT & SUBSYSTEM",
         ["Manufacturing Plant", "Stoppage Mins", "Financial Loss", "Subsystem Category"],
         [
-            ["Detroit Assembly Plant #1", "150 mins", "$15,000.00", "Engine Forced Induction"],
-            ["Stuttgart Powertrain Works", "90 mins", "$9,000.00", "Engine Forced Induction"],
-            ["Chennai Engine Center", "0 mins", "$0.00", "100% Clean Operations"],
-            ["Shanghai Assembly Plant", "0 mins", "$0.00", "100% Clean Operations"],
-            ["TOTAL FACTORY LOSSES", "240 mins", "$24,000.00", "100% Recovered via Debit Memos"]
+            ["Detroit Assembly Plant #1", "150 mins", "₹15,000.00", "Engine Forced Induction"],
+            ["Stuttgart Powertrain Works", "90 mins", "₹9,000.00", "Engine Forced Induction"],
+            ["Chennai Engine Center", "0 mins", "₹0.00", "100% Clean Operations"],
+            ["Shanghai Assembly Plant", "0 mins", "₹0.00", "100% Clean Operations"],
+            ["TOTAL FACTORY LOSSES", "240 mins", "₹24,000.00", "100% Recovered via Debit Memos"]
         ]
     )
 
@@ -632,8 +632,8 @@ def build_presentation(source_path, target_path):
             ("2. QC Lab Inspection (2026-03-04)", "Lead Auditor Robert Miller samples 200 units, discovering 14 dimensional defects (70,000 PPM). FAILED."),
             ("3. Bay Quarantine (2026-03-04)", "Engine trigger isolates 1,000 units into BAY-Q-DET-04. Inventory locked to prevent line requisition."),
             ("4. Line Freeze (2026-03-04)", "Detroit Line #1 halted 150 minutes; root cause traced to actuator linkage pin binding."),
-            ("5. Warranty Claim (2026-03-05)", "RMA-2026-BORG-002 initiated for 100% full refund of $88,000 under contract CTR-2025-BORG-01. Status: APPROVED."),
-            ("6. Debit Memo (2026-03-06)", "DEBIT-2026-002 issued for $25,000 ($10,000 base + $15,000 downtime) debited against supplier payables.")
+            ("5. Warranty Claim (2026-03-05)", "RMA-2026-BORG-002 initiated for 100% full refund of ₹88,000 under contract CTR-2025-BORG-01. Status: APPROVED."),
+            ("6. Debit Memo (2026-03-06)", "DEBIT-2026-002 issued for ₹25,000 (₹10,000 base + ₹15,000 downtime) debited against supplier payables.")
         ]
     )
 
@@ -691,7 +691,7 @@ def build_presentation(source_path, target_path):
         ["Operational Dimension", "Legacy Spreadsheet Silos", "VQCMS Relational Engine"],
         [
             ["PPM Calculation Speed", "2 to 3 Weeks (Manual Compilation)", "Instantaneous (Engine Trigger Math)"],
-            ["Warranty Claim Recovery", ">$100K lost unrecovered claims", "$204.5K Claims + $39K Debit Memos"],
+            ["Warranty Claim Recovery", ">₹1,00,000 lost unrecovered claims", "₹2.04L Claims + ₹39K Debit Memos"],
             ["Cross-Plant Telemetry", "Zero plant-to-plant visibility", "Unified 4-Plant Live Telemetry"],
             ["Recall Containment Speed", "4 to 8 Business Days", "< 15 Milliseconds (Indexed B-Tree)"],
             ["Audit Compliance Risk", "High Risk of Fines / Failure", "100% IATF 16949 / ISO 9001 Certified"]
@@ -701,11 +701,11 @@ def build_presentation(source_path, target_path):
     create_card(s13, Emu(9400000), Emu(1650000), Emu(8300000), Emu(7800000),
         "COMPREHENSIVE PROJECT DELIVERABLES PACKAGE",
         [
-            ("1. Technical Specs (6 Docs)", "01 Requirements, 02 Data Model, 03 Presentation Guide, 04 Web Plan, 05 Deploy Plan, 06 Master Plan."),
-            ("2. Verified Database Suite", "14 DDL tables, 10 B-Tree indexes, 3 triggers, 3 views, 11 business queries in sql/."),
-            ("3. PlantUML Diagrams Suite", "Crow's Foot ERD, 4-tier architecture, batch state machine, penalty enforcement sequence in diagrams/."),
-            ("4. Interactive Web Dashboard", "6-tab single-page application with sql.js WebAssembly SQLite engine & Chart.js telemetry in web/."),
-            ("5. Automated Test Harness", "verify_project.py executed with 100% integrity pass across all tables, views, and queries.")
+            ("1. Documentation & Report", "Requirements specs, 16-table 3NF/BCNF data dictionary, presentation guide, final consolidated PDF report."),
+            ("2. Verified Database Suite", "16 DDL tables, 11 B-Tree indexes, 6 triggers, 3 views, 14 analytical & compliance queries in sql/."),
+            ("3. PlantUML Diagrams Suite", "Crow's Foot ERD, 4-tier architecture, batch state machine, penalty sequence (.puml + .png/.svg)."),
+            ("4. Interactive Operations App", "Next.js 16 + SQLite WASM 6-route portal + offline fallback (web/ + server.py)."),
+            ("5. Automated Test Harness", "verify_project.py executed with 100% pass across all 16 tables, 6 triggers, 3 views, and 14 queries.")
         ]
     )
 
@@ -750,8 +750,8 @@ def build_presentation(source_path, target_path):
         "PROJECT HANDOVER & LIVE VERIFICATION ARTIFACTS",
         [
             ("Master Execution Plan", "12 Phases | 80 Sub-Tasks | 100% Complete & Verified (docs/06_master_execution_plan.md)."),
-            ("Automated Test Harness", "Run 'python verify_project.py' -> 100% Integrity Pass across all 14 tables and 3 views."),
-            ("Interactive Web Dashboard", "Run 'python server.py' -> Open http://localhost:8000/ for live SQL execution & telemetry."),
+            ("Automated Test Harness", "Run 'python verify_project.py' -> 100% Integrity Pass across all 16 tables, 6 triggers, 3 views & 14 queries."),
+            ("Interactive Web Dashboard", "Run Next.js frontend/ ('npm run dev') or 'python server.py' for live SQL execution & telemetry."),
             ("Standalone PlantUML Suite", "4 vector architectural diagrams in diagrams/ with color-coded packages."),
             ("Institutional Handover", "K J Somaiya Institute of Management, Somaiya Vidyavihar University, Mumbai.")
         ]

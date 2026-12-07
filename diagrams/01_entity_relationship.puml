@@ -36,7 +36,7 @@ skinparam entity {
 ' --- HEADER & FOOTER ---
 header
 <font size=20 color="#1E293B"><b>Vendor Quality & Compliance Management System</b></font>
-<font size=12 color="#64748B">Crow's Foot Relational Data Model | 14 Tables | 3NF/BCNF Normalized | Precision Auto Parts</font>
+<font size=12 color="#64748B">Crow's Foot Relational Data Model | 16 Tables | 3NF/BCNF Normalized | Precision Auto Parts</font>
 end header
 
 footer <font color="#94A3B8" size=9>VQCMS-XII | SEM I DBMS Project | Team 12 | <i>Primary Keys</i> in <color:#B45309><b>amber</b></color> | <i>Foreign Keys</i> in <color:#2563EB><b>blue</b></color></font>
@@ -89,6 +89,18 @@ package "  MASTER REGISTRIES & CONFIGURATION  " as PKG_MASTER <<Rectangle>> #DBE
         terms_summary : TEXT
     }
 
+    entity "QUALITY_STANDARDS" as standards << (Q, #0284C7) >> #F0F9FF {
+        * <color:#B45309><b>standard_id : INT</b></color> <<PK>>
+        --
+        <color:#0284C7><i>IATF 16949 Baseline</i></color>
+        ..
+        * standard_code : VARCHAR(30) <<UK>>
+        * criticality_tier : CHAR(1) <<UK>>
+        * target_max_ppm : INT
+        * min_sample_pct : DEC(5,2)
+        * iatf_clause : VARCHAR(40)
+    }
+
     entity "COMPONENTS" as components << (M, #0D9488) >> #F0FDFA {
         * <color:#B45309><b>component_id : INT</b></color> <<PK>>
         --
@@ -99,6 +111,7 @@ package "  MASTER REGISTRIES & CONFIGURATION  " as PKG_MASTER <<Rectangle>> #DBE
         * category : ENUM
         * subsystem : VARCHAR(50)
         * criticality_tier : CHAR(1)
+        * <color:#2563EB>standard_id : INT</color> <<FK>>
         * standard_cost : DEC(10,2)
         * material_spec : VARCHAR(100)
     }
@@ -183,7 +196,22 @@ package "  QUALITY ASSURANCE & QUARANTINE  " as PKG_QA <<Rectangle>> #D1FAE5 {
         * calculated_ppm : DEC(10,2)
         * inspection_status : ENUM
         * coa_verified : BOOLEAN
+        * corrective_action : VARCHAR(120)
+        * dispute_status : ENUM
         qc_notes : TEXT
+    }
+
+    entity "DEFECT_LOGS" as defect_logs << (D, #EA580C) >> #FFF7ED {
+        * <color:#B45309><b>defect_log_id : INT</b></color> <<PK>>
+        --
+        <color:#EA580C><i>Normalized Defect Detail</i></color>
+        ..
+        * <color:#2563EB>inspection_id : INT</color> <<FK>>
+        * defect_code : VARCHAR(30)
+        * defect_category : ENUM
+        * severity : ENUM
+        * defect_qty : INT
+        * observation_notes : TEXT
     }
 
     entity "BATCH_QUARANTINES" as quarantines << (Q, #DC2626) >> #FEF2F2 {
@@ -198,6 +226,9 @@ package "  QUALITY ASSURANCE & QUARANTINE  " as PKG_QA <<Rectangle>> #D1FAE5 {
         * quarantine_reason : VARCHAR(100)
         * status : ENUM
         authorized_by : VARCHAR(50)
+        * corrective_action_verified : BOOLEAN
+        release_authorized_by : VARCHAR(50)
+        release_timestamp : TIMESTAMP
     }
 }
 
@@ -287,6 +318,7 @@ plants ||--o{ receipts   : "  docks at  "
 plants ||--o{ inspectors : "  employs  "
 plants ||--o{ downtime   : "  incurs  "
 
+standards ||--o{ components : "  governs  "
 components ||--o{ lines : "  specified in  "
 
 pos   ||--|{ lines    : "  contains  "
@@ -296,6 +328,7 @@ inspectors  ||--o{ inspections : "  conducts  "
 receipts    ||--o{ inspections : "  evaluated by  "
 receipts    ||--o{ downtime    : "  triggers  "
 
+inspections ||--o{ defect_logs : "  logs atomic  "
 inspections ||--o| quarantines : "  fails into  "
 quarantines ||--o| rma         : "  escalated to  "
 
