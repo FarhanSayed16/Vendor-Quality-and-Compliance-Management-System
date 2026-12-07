@@ -149,7 +149,7 @@ K J Somaiya Institute of Management, India
   - **Right 50% Card (Financial & Stoppage Loss):** 3 prominent metric boxes with Somaiya Vermillion borders:
     1. **14% Downtime Spike** (Assembly lines frozen).
     2. **$24,000 Direct Loss** (240 minutes of idle factory labor).
-    3. **$264,000 Trapped Claims** (Unrecovered supplier warranty liabilities).
+    3. **$204,500 Claimed / $243,500 Total Exposure** (Unrecovered supplier warranty & penalty liabilities).
 - **Footer:** Bottom vermillion strip with `K J Somaiya Institute of Management, India | Slide 02 | Member 1`.
 
 ### On-Slide Text & Bullet Points
@@ -533,7 +533,7 @@ QUERY 2: WARRANTY REFUND CALCULATION CROSS-REFERENCE (sql/queries.sql L40-L64)
 - **Layout (Financial Recovery Grid):**
   - **Left 50% Card:** Mathematical formula box + Query 3 output table showing generated debit memo numbers (`DEBIT-2026-001`, `DEBIT-2026-002`).
   - **Right 50% Card:** Downtime breakdown table by plant and component subsystem.
-- **Total Recovery Callout:** Somaiya Vermillion highlight box: **$127,000.00 Total Recovered**.
+- **Total Recovery Callout:** Somaiya Vermillion highlight box: **$83,000.00 Settled & Debited ($171,000.00 Approved + Enforced Total)**.
 - **Footer:** Bottom vermillion strip with `K J Somaiya Institute of Management, India | Slide 09 | Member 4`.
 
 ### On-Slide Text & Bullet Points
@@ -567,7 +567,7 @@ QUERY 5 LIVE EXECUTION: DOWNTIME LOSSES BY PLANT & SUBSYSTEM (sql/queries.sql L1
 >
 > *In Incident 1 at our Stuttgart plant, 90 minutes of line stoppage caused by a defective BorgWarner linkage generated Debit Memo `DEBIT-2026-001` for $14,000, which our accounting department deducted directly from pending vendor payables.*
 >
-> *In Incident 2 at Detroit, 150 minutes of line freeze generated Debit Memo `DEBIT-2026-002` for $25,000. Query 5 clearly reveals that 100% of the company's downtime financial losses were concentrated in the Engine Forced Induction subsystem. In total, the system generated $39,000 in direct penalties and $88,000 in settled warranty refunds.*
+> *In Incident 2 at Detroit, 150 minutes of line freeze generated Debit Memo `DEBIT-2026-002` for $25,000. Query 5 clearly reveals that 100% of the company's downtime financial losses were concentrated in the Engine Forced Induction subsystem. In total, the system generated $39,000 in direct penalties and tracked $204,500 in warranty claims ($44,000 already settled plus $88,000 approved for payout).*
 >
 > *Member 5 will now present our advanced window functions and governance analytics."*
 
@@ -609,7 +609,7 @@ FROM ComponentQualityMetrics;
 WHY DENSE_RANK() OVER (PARTITION BY criticality_tier)?
 • Groups parts into safety tiers (Tier A: Critical, Tier B: Functional, Tier C: Standard).
 • Seamlessly ranks worst components within each tier without collapsing rows or skipping ranks on ties.
-• Instantly isolates that BorgWarner's Turbo Actuator holds Rank #1 in Tier-A Safety Critical defects.
+• Instantly isolates BorgWarner's Turbo Actuator (`ENG-TUR-4005`) as Rank #1 in Tier-B (65,714 PPM) while confirming Tier-A safety parts at 0.00 PPM.
 
 QUERY 11: AUTOMATED SUPPLIER PROBATION & BLACKLIST ENGINE (sql/queries.sql L267-L298)
 • Evaluates multi-factor risk: (Actual PPM vs SLA Limit) + (Factory Line Downtime Incidents).
@@ -624,7 +624,7 @@ QUERY 11: AUTOMATED SUPPLIER PROBATION & BLACKLIST ENGINE (sql/queries.sql L267-
 >
 > *In Query 6, a standard `ORDER BY` would mix low-risk bolts with high-risk crankshafts. We deployed `DENSE_RANK() OVER (PARTITION BY criticality_tier ORDER BY component_ppm DESC)`. This partitions our 4,200 components into Tier A safety-critical parts, Tier B functional parts, and Tier C hardware, ranking defect frequency within each pool.*
 >
-> *This immediately alerts executive leadership that the highest defect rate in the entire company—70,000 PPM—belongs to a Tier-A safety part. If that part slips into an engine, it risks catastrophic vehicle accidents.*
+> *This immediately proves to executive leadership that while our Tier-A safety components achieved 0.00 PPM, our highest overall defect rate—65,714 PPM aggregate (spiking to 70,000 PPM in Detroit)—sits at Rank #1 in Tier-B (BorgWarner Turbo Wastegate Actuator), demanding urgent functional containment.*
 >
 > *Query 11 acts as our automated governance decision engine. It evaluates compound conditions: if a vendor's defect rate exceeds double their contractual limit AND they caused active line stoppages, the system outputs `RECOMMEND_SUSPENSION`. If they exceed PPM without downtime, it outputs `RECOMMEND_PROBATION`. This completely eliminates subjective human bias from vendor contract renewals."*
 
@@ -776,7 +776,7 @@ BEFORE VS. AFTER ENTERPRISE IMPACT SCORECARD:
 | Operational Dimension            | Legacy Spreadsheet Silos (Before)  | VQCMS Relational Engine (After)    |
 +-----------------------------------+------------------------------------+------------------------------------+
 | Defect PPM Calculation Latency    | 2 to 3 Weeks (Manual Compilation)  | Instantaneous (Engine Trigger math)|
-| Warranty Claim Reconciliation     | >$100K lost unrecovered claims     | $127,000 100% automated recovery   |
+| Warranty Claim Reconciliation     | >$100K lost unrecovered claims     | $204.5K claims + $39K automated penalties|
 | Factory Downtime Visibility       | Zero plant-to-plant cross-talk     | Unified 4-plant live telemetry     |
 | Recall Traceability Speed         | 4 to 8 Business Days               | < 15 Milliseconds (Indexed B-Tree) |
 | Regulatory Audit Compliance       | High Risk of Audit Failure / Fines | 100% IATF 16949 / ISO 9001 Compliant|
@@ -793,7 +793,7 @@ COMPREHENSIVE PROJECT DELIVERABLES RECAP:
 ### Verbal Presenter Script (Word-for-Word)
 > *"On Slide 13, we quantify the operational impact and summarize our complete project deliverables.*
 >
-> *Examine our Before vs. After scorecard: calculating supplier defect PPM used to take up to 3 weeks of manual spreadsheet consolidation across 4 plants. Today, it executes instantaneously upon batch receipt via our engine trigger. Unrecovered warranty claims that previously cost the company hundreds of thousands of dollars are now automatically converted into $127,000 in legally binding debit memos and RMA settlements.*
+> *Examine our Before vs. After scorecard: calculating supplier defect PPM used to take up to 3 weeks of manual spreadsheet consolidation across 4 plants. Today, it executes instantaneously upon batch receipt via our engine trigger. Unrecovered warranty claims that previously cost the company hundreds of thousands of dollars are now automatically tracked and converted into $204,500 in enforceable RMA claims plus $39,000 in line stoppage debit memos.*
 >
 > *Most critically, our recall containment response time dropped from 8 business days to under 15 milliseconds.*
 >

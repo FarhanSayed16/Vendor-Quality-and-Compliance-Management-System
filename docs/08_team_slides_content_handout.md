@@ -219,28 +219,28 @@
 - **Analytical Purpose:** Compares actual dock inspection PPM against contractual SLA thresholds.
 - **SQL Logic:**
   ```sql
-  SELECT s.supplier_name, sc.ppm_threshold,
-         ROUND(SUM(ir.defect_count)*1000000.0/SUM(ir.sample_size_units), 2) AS actual_ppm,
-         CASE WHEN actual_ppm > sc.ppm_threshold 
-              THEN 'BREACH_PENALTY_RISK' ELSE 'COMPLIANT' END AS sla_status
-  FROM suppliers s ... GROUP BY s.supplier_id HAVING actual_ppm > sc.ppm_threshold;
+  SELECT s.company_name, sc.max_allowable_ppm,
+         ROUND((CAST(SUM(ir.defect_count) AS REAL)/SUM(ir.sample_size))*1000000.0, 2) AS actual_ppm,
+         CASE WHEN ((CAST(SUM(ir.defect_count) AS REAL)/SUM(ir.sample_size))*1000000.0) <= sc.max_allowable_ppm
+              THEN 'COMPLIANT' ELSE 'SLA_BREACH_PENALTY' END AS sla_status
+  FROM suppliers s ... GROUP BY s.supplier_id HAVING actual_ppm > sc.max_allowable_ppm;
   ```
-- **Live Output:** Flags **BorgWarner** (65,714 PPM vs 90 limit) and **ZF Mobility** (30,000 PPM vs 70 limit).
+- **Live Output:** Flags **BorgWarner** (65,714.29 PPM vs 90 limit) and **ZF Mobility** (30,000 PPM vs 70 limit).
 
 ### Card 2 (Right): Query 2 — Automated Warranty Cost Recovery
 - **Analytical Purpose:** Recovers component costs on rejected lots by joining inspection records to procurement contracts.
-- **Recovery Formula:** `rejected_qty × unit_price × (warranty_coverage_pct / 100.0)`.
-- **Live Output:** Successfully generated **$176,000.00** in warranty claims against defective BorgWarner turbocharger batches.
+- **Recovery Formula:** `quarantined_quantity × standard_cost × (warranty_coverage_pct / 100.0)`.
+- **Live Output:** Successfully generated **$132,000.00** in warranty claims against defective BorgWarner turbocharger batches ($44,000 + $88,000) and **$72,500.00** against ZF Mobility (**$204,500.00 total**).
 
 ### Live Query Results Table:
 | Supplier Name | SLA Limit | Actual PPM | SLA Status | Warranty Claim |
 | :--- | :---: | :---: | :---: | :---: |
-| **BorgWarner Turbo Inc** | 90 PPM | **65,714.29** | ⚠️ SLA_BREACH | **$176,000.00** |
-| **ZF Friedrichshafen** | 70 PPM | **30,000.00** | ⚠️ SLA_BREACH | **$42,500.00** |
-| **Schaeffler Bearing AG** | 85 PPM | **10,000.00** | ⚠️ SLA_BREACH | **Pending Review** |
+| **BorgWarner Turbo Inc** | 90 PPM | **65,714.29** | ⚠️ SLA_BREACH | **$132,000.00** |
+| **ZF Friedrichshafen** | 70 PPM | **30,000.00** | ⚠️ SLA_BREACH | **$72,500.00** |
+| **Schaeffler Bearing AG** | 85 PPM | **10,000.00** | ⚠️ SLA_BREACH | **Waiver Accepted** |
 
 ### 🗣️ Member 4 Talking Point:
-> "I present Queries 1 and 2, which turn quality telemetry into direct cost recovery. Query 1 identifies vendors who breached their contractual defect thresholds. Query 2 immediately calculates the exact dollar reimbursement owed under warranty—recovering over $176,000 from BorgWarner alone."
+> "I present Queries 1 and 2, which turn quality telemetry into direct cost recovery. Query 1 identifies vendors who breached their contractual defect thresholds. Query 2 immediately calculates the exact dollar reimbursement owed under warranty—recovering $132,000 from BorgWarner and $72,500 from ZF, totaling $204,500 in traceable claims."
 
 ---
 
@@ -282,7 +282,7 @@
          ) as tier_rank
   FROM components c JOIN ...;
   ```
-- **Business Value:** Immediately highlights the worst-performing vendor in safety-critical 'Tier A' powertrain components.
+- **Business Value:** Confirms safety-critical 'Tier A' parts held 0.00 PPM while isolating BorgWarner's Turbo Wastegate Actuator (`ENG-TUR-4005`) as Rank #1 in 'Tier B' at 65,714.29 PPM!
 
 ### Card 2 (Right): Query 11 — Automated Vendor Governance Matrix
 - **Automated Decision Engine:** Evaluates defect severity and downtime history to classify suppliers into actionable governance tiers:
